@@ -1,9 +1,9 @@
 <footer class="site-footer h-card">
   <div class="wrapper footer-grid">
-    <div>
+    <div class="footer-brand">
       <p class="footer-heading">AI for Official Statistics</p>
       {% if page.lang == "fr" %}
-        <p class="footer-description">Veille bilingue sur l'IA responsable, les données, les méthodes et la gouvernance statistique, par Dramane Bako.</p>
+        <p class="footer-description">Veille bilingue et analyses fondées sur les sources concernant l'IA responsable, les méthodes et la gouvernance pour la statistique officielle, par Dramane Bako.</p>
         <p class="footer-disclaimer">Les opinions exprimées sont personnelles et ne représentent aucune institution.</p>
       {% else %}
         <p class="footer-description">Bilingual, source-grounded AI research monitoring and practical methods for official statistics, by Dramane Bako.</p>
@@ -11,21 +11,24 @@
       {% endif %}
     </div>
     <nav class="footer-nav" aria-label="{% if page.lang == 'fr' %}Liens du blog{% else %}Blog links{% endif %}">
+      <p class="footer-subheading">{% if page.lang == 'fr' %}Navigation{% else %}Sections{% endif %}</p>
       <a href="{% if page.lang == 'fr' %}{{ '/fr/accueil/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}">{% if page.lang == 'fr' %}Accueil{% else %}Home{% endif %}</a>
       {% if page.lang == 'fr' %}
         <a href="{{ '/fr/' | relative_url }}">Veille hebdomadaire</a>
         <a href="{{ '/knowledge-hub-fr/' | relative_url }}">Hub de connaissances</a>
+        <a href="{{ '/topics-fr/' | relative_url }}">Thèmes</a>
       {% else %}
         <a href="{{ '/weekly-monitor/' | relative_url }}">Weekly Monitor</a>
         <a href="{{ '/knowledge-hub/' | relative_url }}">Knowledge Hub</a>
+        <a href="{{ '/topics/' | relative_url }}">Topics</a>
       {% endif %}
       <a href="{{ '/archive/' | relative_url }}">{% if page.lang == 'fr' %}Archives{% else %}Archive{% endif %}</a>
       <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
-      <a href="{% if page.lang == 'fr' %}https://bakodramane.github.io/fr/accueil/{% else %}https://bakodramane.github.io/{% endif %}">{% if page.lang == 'fr' %}Site professionnel{% else %}Professional portfolio{% endif %} ↗</a>
     </nav>
     <div class="footer-social">
       <p class="footer-subheading">{% if page.lang == 'fr' %}Auteur{% else %}Author{% endif %}</p>
-      <a href="{% if page.lang == 'fr' %}https://bakodramane.github.io/about-fr/{% else %}https://bakodramane.github.io/about/{% endif %}">{% if page.lang == 'fr' %}Profil de Dramane Bako{% else %}Dramane Bako profile{% endif %} ↗</a>
+      <a href="{% if page.lang == 'fr' %}{{ '/about-fr/' | relative_url }}{% else %}{{ '/about/' | relative_url }}{% endif %}">{% if page.lang == 'fr' %}À propos du blog{% else %}About this blog{% endif %}</a>
+      <a href="{% if page.lang == 'fr' %}https://bakodramane.github.io/fr/accueil/{% else %}https://bakodramane.github.io/{% endif %}">{% if page.lang == 'fr' %}Site professionnel{% else %}Professional portfolio{% endif %} ↗</a>
       <a href="https://www.linkedin.com/in/bakodramane/">LinkedIn ↗</a>
       <a href="https://github.com/bakodramane">GitHub ↗</a>
     </div>

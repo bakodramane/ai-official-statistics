@@ -2,10 +2,6 @@
   <div class="wrapper site-header__inner">
     {% assign home_url = "/" %}
     {% if page.lang == "fr" %}{% assign home_url = "/fr/accueil/" %}{% endif %}
-    <a class="site-title" rel="author" href="{{ home_url | relative_url }}" aria-label="{% if page.lang == 'fr' %}Accueil du blog{% else %}Blog homepage{% endif %}">
-      <span class="site-title__main">AI for Official Statistics</span>
-      <span class="site-title__byline">{% if page.lang == "fr" %}Veille et analyses par Dramane Bako{% else %}Research monitor and analysis by Dramane Bako{% endif %}</span>
-    </a>
     {% assign nav_items = site.data.navigation.en %}
     {% if page.lang == "fr" %}{% assign nav_items = site.data.navigation.fr %}{% endif %}
     {% assign english_url = page.translation_en | default: "/" %}
@@ -17,9 +13,33 @@
         {% if translation.lang == "fr" %}{% assign french_url = translation.url %}{% endif %}
       {% endfor %}
     {% endif %}
+
+    <div class="site-header__top">
+      <a class="site-title" rel="author" href="{{ home_url | relative_url }}" aria-label="{% if page.lang == 'fr' %}Accueil du blog{% else %}Blog homepage{% endif %}">
+        <span class="site-title__main">AI for Official Statistics</span>
+        <span class="site-title__byline">{% if page.lang == "fr" %}Par Dramane Bako{% else %}By Dramane Bako{% endif %}</span>
+      </a>
+
+      <div class="site-header__utils">
+        <span class="language-switch" role="group" aria-label="{% if page.lang == 'fr' %}Langue{% else %}Language{% endif %}">
+          <a class="language-switch__link{% if page.lang != 'fr' %} is-active{% endif %}" href="{{ english_url | relative_url }}" hreflang="en" lang="en"{% if page.lang != 'fr' %} aria-current="true"{% endif %}>EN</a>
+          <span class="language-switch__sep" aria-hidden="true">/</span>
+          <a class="language-switch__link{% if page.lang == 'fr' %} is-active{% endif %}" href="{{ french_url | relative_url }}" hreflang="fr" lang="fr"{% if page.lang == 'fr' %} aria-current="true"{% endif %}>FR</a>
+        </span>
+        <a class="blog-return" href="{% if page.lang == 'fr' %}https://bakodramane.github.io/fr/accueil/{% else %}https://bakodramane.github.io/{% endif %}">{% if page.lang == "fr" %}Site professionnel{% else %}Portfolio{% endif %} <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+
     <nav class="site-nav" aria-label="{% if page.lang == 'fr' %}Navigation principale{% else %}Primary navigation{% endif %}">
       <input type="checkbox" id="nav-trigger" class="nav-trigger" />
-      <label for="nav-trigger" class="nav-toggle"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 18 15" width="18" height="15"><path d="M18,1.5H0v-2h18v2ZM18,8H0V6h18v2ZM18,14.5H0v-2h18v2Z"/></svg></span><span class="nav-toggle__text">Menu</span></label>
+      <label for="nav-trigger" class="nav-toggle">
+        <span class="menu-icon" aria-hidden="true">
+          <svg viewBox="0 0 18 15" width="16" height="14">
+            <path d="M0,1.5h18v1.5H0V1.5ZM0,6.75h18v1.5H0v-1.5ZM0,12h18v1.5H0v-1.5Z"/>
+          </svg>
+        </span>
+        <span class="nav-toggle__text">Menu</span>
+      </label>
       <div class="trigger nav-menu">
         {% for item in nav_items %}
           {% assign active = false %}
@@ -28,11 +48,7 @@
           {% for prefix in item.match %}{% if page.url contains prefix %}{% assign active = true %}{% endif %}{% endfor %}
           <a class="page-link{% if active %} is-active{% endif %}" {% if page.url == item.url %}aria-current="page"{% endif %} href="{{ item.url | relative_url }}">{{ item.label }}</a>
         {% endfor %}
-        <span class="language-switch" role="group" aria-label="{% if page.lang == 'fr' %}Langue{% else %}Language{% endif %}">
-          <a class="language-switch__link{% if page.lang != 'fr' %} is-active{% endif %}" href="{{ english_url | relative_url }}" hreflang="en" lang="en">EN</a>
-          <a class="language-switch__link{% if page.lang == 'fr' %} is-active{% endif %}" href="{{ french_url | relative_url }}" hreflang="fr" lang="fr">FR</a>
-        </span>
-        <a class="page-link blog-return" href="https://bakodramane.github.io/">{% if page.lang == "fr" %}Site professionnel{% else %}Portfolio{% endif %} <span aria-hidden="true">↗</span></a>
+        <a class="page-link page-link--mobile-only" href="{% if page.lang == 'fr' %}https://bakodramane.github.io/fr/accueil/{% else %}https://bakodramane.github.io/{% endif %}">{% if page.lang == "fr" %}Site professionnel{% else %}Portfolio{% endif %} <span aria-hidden="true">↗</span></a>
       </div>
     </nav>
   </div>

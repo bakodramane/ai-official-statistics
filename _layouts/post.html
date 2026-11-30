@@ -13,11 +13,18 @@ layout: default
   {% assign reading_minutes = 1 %}
 {% endif %}
 
-{% if page.lang == "fr" %}
+{% assign post_lang = page.lang | default: "en" %}
+
+{% if post_lang == "fr" %}
   {% assign date_format = "%d/%m/%Y" %}
-  {% assign label_author = "Auteur" %}
+  {% assign label_home = "Accueil" %}
+  {% assign label_section = "Veille" %}
+  {% assign section_url = "/fr/" %}
+  {% assign home_url = "/fr/accueil/" %}
+  {% assign label_breadcrumb = "Fil d’Ariane" %}
   {% assign label_reading = "min de lecture" %}
-  {% assign label_language = "Langue" %}
+  {% assign label_language = "Langue de l’article" %}
+  {% assign label_summary_panel = "Synthèse de l’article" %}
   {% assign label_key_takeaways = "Points clés" %}
   {% assign label_why = "Pourquoi c’est important pour la statistique officielle" %}
   {% assign label_action = "Action pratique" %}
@@ -25,15 +32,27 @@ layout: default
   {% assign label_sources = "Sources consultées" %}
   {% assign label_updated = "Dernière mise à jour" %}
   {% assign label_toc = "Dans cet article" %}
+  {% assign label_sections = "sections" %}
+  {% assign label_filed = "Rubriques" %}
+  {% assign label_tags = "Mots-clés" %}
+  {% assign label_post_nav = "Navigation entre articles" %}
+  {% assign label_prev = "Article précédent" %}
+  {% assign label_next = "Article suivant" %}
   {% assign label_related = "Articles associés" %}
-  {% assign label_read_more = "Lire la suite" %}
+  {% assign label_read_more = "Lire l’article" %}
+  {% assign label_back_top = "Haut de page" %}
   {% assign disclaimer = "Les opinions exprimées sont personnelles et ne représentent aucune institution." %}
   {% assign author_bio = "Dramane Bako écrit sur l’IA responsable, la science des données et les statistiques officielles, avec un accent sur les applications pratiques pour les enquêtes, les recensements, les données administratives et les statistiques agricoles." %}
 {% else %}
   {% assign date_format = "%B %-d, %Y" %}
-  {% assign label_author = "Author" %}
+  {% assign label_home = "Home" %}
+  {% assign label_section = "Weekly Monitor" %}
+  {% assign section_url = "/weekly-monitor/" %}
+  {% assign home_url = "/" %}
+  {% assign label_breadcrumb = "Breadcrumb" %}
   {% assign label_reading = "min read" %}
-  {% assign label_language = "Language" %}
+  {% assign label_language = "Article language" %}
+  {% assign label_summary_panel = "Article summary" %}
   {% assign label_key_takeaways = "Key takeaways" %}
   {% assign label_why = "Why it matters for official statistics" %}
   {% assign label_action = "Practical action" %}
@@ -41,28 +60,52 @@ layout: default
   {% assign label_sources = "Sources reviewed" %}
   {% assign label_updated = "Last updated" %}
   {% assign label_toc = "On this page" %}
-  {% assign label_related = "Related posts" %}
-  {% assign label_read_more = "Read more" %}
+  {% assign label_sections = "sections" %}
+  {% assign label_filed = "Categories" %}
+  {% assign label_tags = "Tags" %}
+  {% assign label_post_nav = "Post navigation" %}
+  {% assign label_prev = "Previous article" %}
+  {% assign label_next = "Next article" %}
+  {% assign label_related = "Related articles" %}
+  {% assign label_read_more = "Read article" %}
+  {% assign label_back_top = "Back to top" %}
   {% assign disclaimer = "Views are personal and do not represent any institution." %}
   {% assign author_bio = "Dramane Bako writes about responsible AI, data science and official statistics, with a focus on practical applications for surveys, censuses, administrative data and agricultural statistics." %}
 {% endif %}
 
-<article class="post-detail h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+<article class="post-detail h-entry" itemscope itemtype="https://schema.org/BlogPosting">
+  <nav class="breadcrumb" aria-label="{{ label_breadcrumb }}">
+    <a href="{{ home_url | relative_url }}">{{ label_home }}</a>
+    <span aria-hidden="true">/</span>
+    <a href="{{ section_url | relative_url }}">{{ label_section }}</a>
+  </nav>
+
   <header class="post-hero">
-    <p class="post-meta">
+    <div class="post-meta">
       <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
         {{ page.date | date: date_format }}
       </time>
-      {% if page.author %}
-        <span>{{ label_author }}: <span itemprop="author">{{ page.author }}</span></span>
-      {% endif %}
+      <span class="meta-sep" aria-hidden="true">·</span>
       <span>{{ reading_minutes }} {{ label_reading }}</span>
-      {% if page.lang %}
-        <span class="language-pill" lang="{{ page.lang }}">
-          {% if page.lang == "fr" %}Français{% else %}English{% endif %}
-        </span>
+      {% if page.author %}
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span itemprop="author">{{ page.author }}</span>
       {% endif %}
-    </p>
+      {% if page.translation_key %}
+        {% assign translations = site.posts | where: "translation_key", page.translation_key %}
+        {% if translations.size > 1 %}
+          <span class="meta-sep" aria-hidden="true">·</span>
+          <span class="post-language-switch" role="group" aria-label="{{ label_language }}">
+            {% for translation in translations %}
+              {% unless forloop.first %}<span aria-hidden="true">/</span>{% endunless %}
+              <a class="{% if translation.lang == post_lang %}is-active{% endif %}" href="{{ translation.url | relative_url }}" hreflang="{{ translation.lang }}"{% if translation.lang == post_lang %} aria-current="page"{% endif %}>
+                {% if translation.lang == "fr" %}Français{% else %}English{% endif %}
+              </a>
+            {% endfor %}
+          </span>
+        {% endif %}
+      {% endif %}
+    </div>
 
     <h1 class="post-title p-name" itemprop="name headline">{{ page.title | escape }}</h1>
 
@@ -71,37 +114,10 @@ layout: default
     {% if summary != "" %}
       <p class="post-summary">{{ summary }}</p>
     {% endif %}
-
-    {% if page.categories.size > 0 %}
-      <div class="meta-list" aria-label="Categories">
-        {% for category in page.categories %}
-          <span class="meta-badge">{{ category }}</span>
-        {% endfor %}
-      </div>
-    {% endif %}
-
-    {% if page.tags.size > 0 %}
-      <div class="tag-list tag-list--large" aria-label="Post tags">
-        {% for tag in page.tags %}
-          <span>{{ tag }}</span>
-        {% endfor %}
-      </div>
-    {% endif %}
-
-    {% if page.translation_key %}
-      {% assign translations = site.posts | where: "translation_key", page.translation_key %}
-      <div class="post-language-switch" aria-label="{{ label_language }}">
-        {% for translation in translations %}
-          <a class="{% if translation.lang == page.lang %}is-active{% endif %}" href="{{ translation.url | relative_url }}" hreflang="{{ translation.lang }}">
-            {% if translation.lang == "fr" %}Français{% else %}English{% endif %}
-          </a>
-        {% endfor %}
-      </div>
-    {% endif %}
   </header>
 
   {% if page.coverage_period or page.source_count or page.key_takeaways or page.why_it_matters or page.practical_action or page.last_updated %}
-    <section class="post-summary-panel" aria-label="Article summary">
+    <section class="post-summary-panel" aria-label="{{ label_summary_panel }}">
       {% if page.coverage_period or page.source_count or page.last_updated %}
         <dl class="post-facts">
           {% if page.coverage_period %}
@@ -152,21 +168,70 @@ layout: default
     </section>
   {% endif %}
 
-  {% if page.toc %}
-    {% include post-toc.html content=rendered_content label=label_toc %}
-  {% endif %}
+  {% unless page.toc == false %}
+    {% include post-toc.html content=rendered_content label=label_toc sections_label=label_sections open=page.toc %}
+  {% endunless %}
 
   <div class="post-content e-content" itemprop="articleBody">
     {{ rendered_content }}
   </div>
 
   <footer class="post-footer">
+    {% if page.categories.size > 0 or page.tags.size > 0 %}
+      <div class="post-taxonomy">
+        {% if page.categories.size > 0 %}
+          <p><strong>{{ label_filed }}:</strong> {{ page.categories | join: ", " }}</p>
+        {% endif %}
+        {% if page.tags.size > 0 %}
+          <p><strong>{{ label_tags }}:</strong> {{ page.tags | join: ", " }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% assign lang_posts = site.posts | where: "lang", post_lang %}
+    {% assign prev_post = nil %}
+    {% assign next_post = nil %}
+    {% for item in lang_posts %}
+      {% if item.url == page.url %}
+        {% assign current_index = forloop.index0 %}
+        {% if current_index > 0 %}
+          {% assign next_index = current_index | minus: 1 %}
+          {% assign next_post = lang_posts[next_index] %}
+        {% endif %}
+        {% assign prev_index = current_index | plus: 1 %}
+        {% if prev_index < lang_posts.size %}
+          {% assign prev_post = lang_posts[prev_index] %}
+        {% endif %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+
+    {% if prev_post or next_post %}
+      <nav class="post-pager" aria-label="{{ label_post_nav }}">
+        <div class="post-pager__item post-pager__item--prev">
+          {% if prev_post %}
+            <span class="post-pager__label">← {{ label_prev }}</span>
+            <a href="{{ prev_post.url | relative_url }}">{{ prev_post.title | escape }}</a>
+          {% endif %}
+        </div>
+        <div class="post-pager__item post-pager__item--next">
+          {% if next_post %}
+            <span class="post-pager__label">{{ label_next }} →</span>
+            <a href="{{ next_post.url | relative_url }}">{{ next_post.title | escape }}</a>
+          {% endif %}
+        </div>
+      </nav>
+    {% endif %}
+
     <section class="author-box">
       <h2>Dramane Bako</h2>
       <p>{{ author_bio }}</p>
+      <p class="post-disclaimer">{{ disclaimer }}</p>
     </section>
-    <p class="post-disclaimer">{{ disclaimer }}</p>
-    {% include related-posts.html label=label_related read_label=label_read_more %}
+
+    {% include related-posts.html label=label_related read_label=label_read_more date_format=date_format %}
+
+    <p class="back-to-top"><a href="#top">↑ {{ label_back_top }}</a></p>
   </footer>
 
   <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>

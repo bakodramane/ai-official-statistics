@@ -3,13 +3,13 @@ en:
     url: /
   - label: Weekly Monitor
     url: /weekly-monitor/
+    posts: true
   - label: Knowledge Hub
     url: /knowledge-hub/
     match: [/knowledge-hub/, /topics/, /methods/, /use-cases/, /tools/, /resources/]
   - label: Archive
     url: /archive/
     match: [/en/, /fr/]
-    posts: true
   - label: About
     url: /about/
 fr:
