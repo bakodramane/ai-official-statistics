@@ -162,7 +162,7 @@ layout: default
 
   <footer class="post-footer">
     <section class="author-box">
-      <h2>Dramane Bako</h2>
+      <h2><a href="{% if page.lang == 'fr' %}{{ '/about-fr/' | relative_url }}{% else %}{{ '/about/' | relative_url }}{% endif %}">Dramane Bako</a></h2>
       <p>{{ author_bio }}</p>
     </section>
     <p class="post-disclaimer">{{ disclaimer }}</p>

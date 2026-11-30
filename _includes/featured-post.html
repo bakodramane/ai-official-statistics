@@ -1,0 +1,8 @@
+<article class="featured-post">
+  <p class="eyebrow">{{ include.label }}</p>
+  <p class="post-card__meta"><time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: include.date_format }}</time></p>
+  <h2><a href="{{ include.post.url | relative_url }}">{{ include.post.title | escape }}</a></h2>
+  {% capture featured_summary %}{% include post-summary.html post=include.post limit=220 %}{% endcapture %}
+  {% assign featured_summary = featured_summary | strip %}
+  {% if featured_summary != "" %}<p>{{ featured_summary | escape_once }}</p>{% endif %}
+</article>

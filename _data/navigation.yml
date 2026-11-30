@@ -1,6 +1,4 @@
 en:
-  - label: Home
-    url: /
   - label: Weekly Monitor
     url: /weekly-monitor/
   - label: Knowledge Hub
@@ -13,8 +11,6 @@ en:
   - label: About
     url: /about/
 fr:
-  - label: Accueil
-    url: /fr/accueil/
   - label: Veille
     url: /fr/
     posts: true

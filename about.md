@@ -7,14 +7,16 @@ lang: en
 translation_en: /about/
 translation_fr: /about-fr/
 ---
-<p class="page-lede">AI for Official Statistics is a bilingual personal knowledge hub by Dramane Bako, focusing on evidence, practical methodological considerations and responsible artificial intelligence.</p>
-
-The blog follows credible developments in AI and their implications for survey and census programmes, administrative data, editing, imputation, quality assurance, statistical analysis and dissemination.
-
-Its purpose is to help statisticians, researchers and national statistical offices navigate emerging tools without neglecting methodological rigour, reproducibility, privacy or public trust.
+<div class="about-intro">
+  <p class="page-lede">AI for Official Statistics is an independent, bilingual blog by Dramane Bako, a statistician and data scientist.</p>
+  {% include author-photo.html %}
+  <div>
+    <p>The blog follows credible developments in AI and their implications for survey and census programmes, administrative data, editing, imputation, quality assurance, statistical analysis and dissemination.</p>
+    <p>It helps statisticians, researchers and national statistical offices evaluate emerging tools with attention to methodological rigour, reproducibility, privacy and public trust.</p>
+    <p><a href="https://bakodramane.github.io/about/">Dramane Bako’s professional profile <span aria-hidden="true">↗</span></a></p>
+  </div>
+</div>
 
 The articles and resources are independent personal commentary and do not represent FAO or any other institution.
-
-**More about the author:** [Dramane Bako's professional and academic portfolio](https://bakodramane.github.io/).
 
 **Follow updates:** [Weekly Monitor]({{ '/weekly-monitor/' | relative_url }}) · [Articles in French]({{ '/fr/' | relative_url }}) · [RSS feed]({{ '/feed.xml' | relative_url }}).

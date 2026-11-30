@@ -14,7 +14,7 @@
 <article class="post-card" data-search="{{ search_text }}" data-lang="{{ post_item.lang }}">
   <p class="post-card__meta">
     <time datetime="{{ post_item.date | date_to_xmlschema }}">{{ post_item.date | date: date_format }}</time>
-    {% if post_item.lang %}
+    {% if post_item.lang and include.compact != true %}
       <span class="language-pill" lang="{{ post_item.lang }}">
         {% if post_item.lang == "fr" %}Français{% else %}English{% endif %}
       </span>
@@ -33,21 +33,23 @@
     <p>{{ summary }}</p>
   {% endif %}
 
-  {% if post_item.categories.size > 0 %}
-    <div class="meta-list" aria-label="Categories">
-      {% for category in post_item.categories limit: 3 %}
-        <span class="meta-badge">{{ category }}</span>
-      {% endfor %}
-    </div>
-  {% endif %}
+  {% unless include.compact %}
+    {% if post_item.categories.size > 0 %}
+      <div class="meta-list" aria-label="Categories">
+        {% for category in post_item.categories limit: 3 %}
+          <span class="meta-badge">{{ category }}</span>
+        {% endfor %}
+      </div>
+    {% endif %}
 
-  {% if post_item.tags.size > 0 %}
-    <div class="tag-list" aria-label="Tags">
-      {% for tag in post_item.tags limit: tag_limit %}
-        <span>{{ tag }}</span>
-      {% endfor %}
-    </div>
-  {% endif %}
+    {% if post_item.tags.size > 0 %}
+      <div class="tag-list" aria-label="Tags">
+        {% for tag in post_item.tags limit: tag_limit %}
+          <span>{{ tag }}</span>
+        {% endfor %}
+      </div>
+    {% endif %}
 
-  <p class="post-card__action"><a class="read-more" href="{{ post_item.url | relative_url }}">{{ read_label }}</a></p>
+    <p class="post-card__action"><a class="read-more" href="{{ post_item.url | relative_url }}">{{ read_label }}</a></p>
+  {% endunless %}
 </article>

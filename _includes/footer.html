@@ -1,7 +1,7 @@
 <footer class="site-footer h-card">
   <div class="wrapper footer-grid">
     <div>
-      <p class="footer-heading">AI for Official Statistics</p>
+      <p class="footer-heading">{% if page.lang == 'fr' %}L’IA pour la statistique officielle{% else %}AI for Official Statistics{% endif %}</p>
       {% if page.lang == "fr" %}
         <p class="footer-description">Veille bilingue sur l'IA responsable, les données, les méthodes et la gouvernance statistique, par Dramane Bako.</p>
         <p class="footer-disclaimer">Les opinions exprimées sont personnelles et ne représentent aucune institution.</p>
@@ -14,7 +14,7 @@
       <a href="{% if page.lang == 'fr' %}{{ '/fr/accueil/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}">{% if page.lang == 'fr' %}Accueil{% else %}Home{% endif %}</a>
       {% if page.lang == 'fr' %}
         <a href="{{ '/fr/' | relative_url }}">Veille hebdomadaire</a>
-        <a href="{{ '/knowledge-hub-fr/' | relative_url }}">Hub de connaissances</a>
+        <a href="{{ '/knowledge-hub-fr/' | relative_url }}">Ressources</a>
       {% else %}
         <a href="{{ '/weekly-monitor/' | relative_url }}">Weekly Monitor</a>
         <a href="{{ '/knowledge-hub/' | relative_url }}">Knowledge Hub</a>
