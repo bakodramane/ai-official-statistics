@@ -38,7 +38,7 @@ translation_fr: /knowledge-hub-fr/
   <section class="resource-card" id="archive">
     <h2>Articles et archives</h2>
     <p>Retrouver les articles de veille en français et effectuer une recherche dans les archives bilingues.</p>
-    <a class="read-more" href="{{ '/fr/' | relative_url }}">Lire les articles en français →</a>
+    <a class="read-more" href="{{ '/archive-fr/' | relative_url }}">Rechercher dans les archives →</a>
   </section>
 </div>
 

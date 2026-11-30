@@ -15,14 +15,15 @@
       <a href="{% if page.lang == 'fr' %}{{ '/fr/accueil/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}">{% if page.lang == 'fr' %}Accueil{% else %}Home{% endif %}</a>
       {% if page.lang == 'fr' %}
         <a href="{{ '/fr/' | relative_url }}">Veille hebdomadaire</a>
-        <a href="{{ '/knowledge-hub-fr/' | relative_url }}">Hub de connaissances</a>
+        <a href="{{ '/knowledge-hub-fr/' | relative_url }}">Ressources</a>
         <a href="{{ '/topics-fr/' | relative_url }}">Thèmes</a>
+        <a href="{{ '/archive-fr/' | relative_url }}">Archives</a>
       {% else %}
         <a href="{{ '/weekly-monitor/' | relative_url }}">Weekly Monitor</a>
         <a href="{{ '/knowledge-hub/' | relative_url }}">Knowledge Hub</a>
         <a href="{{ '/topics/' | relative_url }}">Topics</a>
+        <a href="{{ '/archive/' | relative_url }}">Archive</a>
       {% endif %}
-      <a href="{{ '/archive/' | relative_url }}">{% if page.lang == 'fr' %}Archives{% else %}Archive{% endif %}</a>
       <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
     </nav>
     <div class="footer-social">

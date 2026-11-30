@@ -1,14 +1,28 @@
 {%- comment -%}
-  Plain-text summary of a post for cards: front-matter description first,
-  otherwise the first rendered paragraph (skipping leading headings such as
-  "Executive summary"). Params: post, limit (default 190).
+  Use an editorial description when available. Older descriptions sometimes
+  contain catalogue metadata. Cards can fall back to an article paragraph.
 {%- endcomment -%}
 {%- assign summary_limit = include.limit | default: 190 -%}
 {%- assign summary_text = include.post.description | strip_html | strip -%}
-{%- if summary_text == "" -%}
-  {%- assign summary_text = include.post.content | split: "</p>" | first | split: "<p>" | last | strip_html | strip -%}
+{%- assign summary_prefix = summary_text | split: ":" | first | downcase | strip -%}
+{%- assign metadata_labels = "key words|keywords|coverage period|période de couverture|mots-clés|mots clés" | split: "|" -%}
+{%- if metadata_labels contains summary_prefix -%}
+  {%- assign summary_text = "" -%}
 {%- endif -%}
-{%- if summary_text == "" -%}
-  {%- assign summary_text = include.post.excerpt | strip_html | strip -%}
+{%- if summary_text == "" and include.description_only != true -%}
+  {%- assign summary_source = include.post.content -%}
+  {%- assign summary_ids = "executive-summary|résumé-exécutif|synthèse" | split: "|" -%}
+  {%- for summary_id in summary_ids -%}
+    {%- capture summary_marker -%}<h2 id="{{ summary_id }}">{%- endcapture -%}
+    {%- if summary_source contains summary_marker -%}
+      {%- assign summary_source = summary_source | split: summary_marker | last | remove_first: "</h2>" -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if summary_source contains "<p>" -%}
+    {%- assign summary_text = summary_source | split: "<p>" | slice: 1 | first | split: "</p>" | first | strip_html | strip -%}
+  {%- else -%}
+    {%- assign summary_text = include.post.excerpt | strip_html | strip -%}
+  {%- endif -%}
 {%- endif -%}
-{{- summary_text | normalize_whitespace | truncate: summary_limit -}}
+{{- summary_text | normalize_whitespace | truncate: summary_limit | escape_once -}}

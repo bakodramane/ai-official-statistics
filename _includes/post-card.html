@@ -14,16 +14,14 @@
 {% assign reading_remainder = word_count | modulo: 200 %}
 {% if reading_remainder > 0 %}{% assign reading_minutes = reading_minutes | plus: 1 %}{% endif %}
 {% if reading_minutes < 1 %}{% assign reading_minutes = 1 %}{% endif %}
-{% assign search_text = post_item.title | append: " " | append: post_item.description | append: " " | append: post_item.tags | append: " " | append: post_item.categories | downcase | escape %}
-
-<article class="post-card{% if include.compact %} post-card--compact{% endif %}" data-search="{{ search_text }}" data-lang="{{ post_lang }}" data-year="{{ post_item.date | date: '%Y' }}">
+<article class="post-card{% if include.compact %} post-card--compact{% endif %}{% if include.featured %} post-card--featured{% endif %}" lang="{{ post_lang }}"{% if include.searchable %} data-search="{{ post_item.tags | join: ' ' | escape }} {{ post_item.categories | join: ' ' | escape }}"{% endif %}>
   <p class="post-card__meta">
     <time datetime="{{ post_item.date | date_to_xmlschema }}">{{ post_item.date | date: date_format }}</time>
     <span class="meta-sep" aria-hidden="true">·</span>
     <span>{{ reading_minutes }} {{ reading_label }}</span>
     {% if include.show_lang %}
       <span class="meta-sep" aria-hidden="true">·</span>
-      <span class="language-tag" lang="{{ post_lang }}">{% if post_lang == "fr" %}FR{% else %}EN{% endif %}</span>
+      <span class="language-tag">{% if post_lang == "fr" %}FR{% else %}EN{% endif %}</span>
     {% endif %}
   </p>
 

@@ -1,0 +1,59 @@
+---
+layout: page
+---
+
+{% if page.lang == "fr" %}
+  {% assign archive_intro = "Tous les articles en français et en anglais, du plus récent au plus ancien." %}
+  {% assign search_label = "Rechercher un article" %}
+  {% assign search_placeholder = "Titre, résumé, mot-clé ou rubrique" %}
+  {% assign language_label = "Langue" %}
+  {% assign all_languages = "Toutes les langues" %}
+  {% assign status_template = "{visible} sur {total} articles affichés" %}
+  {% assign reset_label = "Réinitialiser les filtres" %}
+  {% assign empty_label = "Aucun article ne correspond aux filtres." %}
+{% else %}
+  {% assign archive_intro = "All English and French articles, newest first." %}
+  {% assign search_label = "Search articles" %}
+  {% assign search_placeholder = "Title, summary, tag or category" %}
+  {% assign language_label = "Language" %}
+  {% assign all_languages = "All languages" %}
+  {% assign status_template = "{visible} of {total} articles shown" %}
+  {% assign reset_label = "Reset filters" %}
+  {% assign empty_label = "No articles match your search and language filter." %}
+{% endif %}
+
+<p class="page-lede">{{ archive_intro }}</p>
+
+<div class="archive-links">
+  <a href="{{ '/en/' | relative_url }}" lang="en" hreflang="en">English articles</a>
+  <a href="{{ '/fr/' | relative_url }}" lang="fr" hreflang="fr">Articles en français</a>
+  <a href="{{ '/feed.xml' | relative_url }}">{% if page.lang == "fr" %}Flux RSS{% else %}RSS feed{% endif %}</a>
+</div>
+
+<div id="archive-search" class="archive-search" role="search" aria-label="{{ search_label }}" hidden>
+  <div>
+    <label for="archive-search-input">{{ search_label }}</label>
+    <input id="archive-search-input" type="search" placeholder="{{ search_placeholder }}" autocomplete="off">
+  </div>
+  <div>
+    <label for="archive-language-filter">{{ language_label }}</label>
+    <select id="archive-language-filter">
+      <option value="all">{{ all_languages }}</option>
+      <option value="en" lang="en">English</option>
+      <option value="fr" lang="fr">Français</option>
+    </select>
+  </div>
+  <div class="archive-search__meta">
+    <p id="archive-search-status" class="archive-search__status" role="status" data-template="{{ status_template }}"></p>
+    <button type="button" id="archive-search-reset" class="button button--small" hidden>{{ reset_label }}</button>
+  </div>
+</div>
+
+<div class="post-list" id="archive-results">
+  {% for post in site.posts %}
+    {% include post-card.html post=post excerpt_limit=170 heading_level="h2" show_lang=true compact=true searchable=true %}
+  {% endfor %}
+</div>
+
+<p id="archive-empty-state" class="empty-state" hidden>{{ empty_label }}</p>
+<script src="{{ '/assets/archive.js' | relative_url }}" defer></script>

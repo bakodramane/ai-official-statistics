@@ -15,41 +15,33 @@
     {% endif %}
 
     <div class="site-header__top">
-      <a class="site-title" rel="author" href="{{ home_url | relative_url }}" aria-label="{% if page.lang == 'fr' %}Accueil du blog{% else %}Blog homepage{% endif %}">
-        <span class="site-title__main">AI for Official Statistics</span>
+      <a class="site-title" href="{{ home_url | relative_url }}">
+        <span class="site-title__main" lang="en">AI for Official Statistics</span>
         <span class="site-title__byline">{% if page.lang == "fr" %}Par Dramane Bako{% else %}By Dramane Bako{% endif %}</span>
       </a>
 
       <div class="site-header__utils">
         <span class="language-switch" role="group" aria-label="{% if page.lang == 'fr' %}Langue{% else %}Language{% endif %}">
-          <a class="language-switch__link{% if page.lang != 'fr' %} is-active{% endif %}" href="{{ english_url | relative_url }}" hreflang="en" lang="en"{% if page.lang != 'fr' %} aria-current="true"{% endif %}>EN</a>
+          <a class="language-switch__link" href="{{ english_url | relative_url }}" hreflang="en" lang="en" aria-label="EN – English"{% if page.lang != 'fr' %} aria-current="true"{% endif %}>EN</a>
           <span class="language-switch__sep" aria-hidden="true">/</span>
-          <a class="language-switch__link{% if page.lang == 'fr' %} is-active{% endif %}" href="{{ french_url | relative_url }}" hreflang="fr" lang="fr"{% if page.lang == 'fr' %} aria-current="true"{% endif %}>FR</a>
+          <a class="language-switch__link" href="{{ french_url | relative_url }}" hreflang="fr" lang="fr" aria-label="FR – Français"{% if page.lang == 'fr' %} aria-current="true"{% endif %}>FR</a>
         </span>
         <a class="blog-return" href="{% if page.lang == 'fr' %}https://bakodramane.github.io/fr/accueil/{% else %}https://bakodramane.github.io/{% endif %}">{% if page.lang == "fr" %}Site professionnel{% else %}Portfolio{% endif %} <span aria-hidden="true">↗</span></a>
       </div>
     </div>
 
     <nav class="site-nav" aria-label="{% if page.lang == 'fr' %}Navigation principale{% else %}Primary navigation{% endif %}">
-      <input type="checkbox" id="nav-trigger" class="nav-trigger" />
-      <label for="nav-trigger" class="nav-toggle">
-        <span class="menu-icon" aria-hidden="true">
-          <svg viewBox="0 0 18 15" width="16" height="14">
-            <path d="M0,1.5h18v1.5H0V1.5ZM0,6.75h18v1.5H0v-1.5ZM0,12h18v1.5H0v-1.5Z"/>
-          </svg>
-        </span>
-        <span class="nav-toggle__text">Menu</span>
-      </label>
-      <div class="trigger nav-menu">
-        {% for item in nav_items %}
-          {% assign active = false %}
-          {% if page.url == item.url %}{% assign active = true %}{% endif %}
-          {% if item.posts and page.layout == "post" %}{% assign active = true %}{% endif %}
-          {% for prefix in item.match %}{% if page.url contains prefix %}{% assign active = true %}{% endif %}{% endfor %}
-          <a class="page-link{% if active %} is-active{% endif %}" {% if page.url == item.url %}aria-current="page"{% endif %} href="{{ item.url | relative_url }}">{{ item.label }}</a>
-        {% endfor %}
-        <a class="page-link page-link--mobile-only" href="{% if page.lang == 'fr' %}https://bakodramane.github.io/fr/accueil/{% else %}https://bakodramane.github.io/{% endif %}">{% if page.lang == "fr" %}Site professionnel{% else %}Portfolio{% endif %} <span aria-hidden="true">↗</span></a>
-      </div>
+      {% for item in nav_items %}
+        {% assign current = nil %}
+        {% if page.url == item.url %}
+          {% assign current = "page" %}
+        {% elsif item.match contains page.url %}
+          {% assign current = "true" %}
+        {% elsif item.posts and page.layout == "post" %}
+          {% assign current = "true" %}
+        {% endif %}
+        <a class="page-link" href="{{ item.url | relative_url }}"{% if current %} aria-current="{{ current }}"{% endif %}>{{ item.label }}</a>
+      {% endfor %}
     </nav>
   </div>
 </header>

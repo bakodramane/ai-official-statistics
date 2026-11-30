@@ -1,0 +1,5 @@
+{%- comment -%}Keep Kramdown's table markup inside a keyboard-scrollable container.{%- endcomment -%}
+{%- capture table_start -%}
+<div class="table-scroll" tabindex="0" role="group" aria-label="{% if page.lang == 'fr' %}Tableau{% else %}Table{% endif %}"><table
+{%- endcapture -%}
+{{- include.content | replace: '<table', table_start | replace: '</table>', '</table></div>' -}}

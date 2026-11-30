@@ -23,7 +23,8 @@ layout: default
   {% assign home_url = "/fr/accueil/" %}
   {% assign label_breadcrumb = "Fil d’Ariane" %}
   {% assign label_reading = "min de lecture" %}
-  {% assign label_language = "Langue de l’article" %}
+  {% assign alternate_lang = "en" %}
+  {% assign label_translation = "Read in English" %}
   {% assign label_summary_panel = "Synthèse de l’article" %}
   {% assign label_key_takeaways = "Points clés" %}
   {% assign label_why = "Pourquoi c’est important pour la statistique officielle" %}
@@ -51,7 +52,8 @@ layout: default
   {% assign home_url = "/" %}
   {% assign label_breadcrumb = "Breadcrumb" %}
   {% assign label_reading = "min read" %}
-  {% assign label_language = "Article language" %}
+  {% assign alternate_lang = "fr" %}
+  {% assign label_translation = "Lire en français" %}
   {% assign label_summary_panel = "Article summary" %}
   {% assign label_key_takeaways = "Key takeaways" %}
   {% assign label_why = "Why it matters for official statistics" %}
@@ -92,24 +94,17 @@ layout: default
         <span itemprop="author">{{ page.author }}</span>
       {% endif %}
       {% if page.translation_key %}
-        {% assign translations = site.posts | where: "translation_key", page.translation_key %}
-        {% if translations.size > 1 %}
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <span class="post-language-switch" role="group" aria-label="{{ label_language }}">
-            {% for translation in translations %}
-              {% unless forloop.first %}<span aria-hidden="true">/</span>{% endunless %}
-              <a class="{% if translation.lang == post_lang %}is-active{% endif %}" href="{{ translation.url | relative_url }}" hreflang="{{ translation.lang }}"{% if translation.lang == post_lang %} aria-current="page"{% endif %}>
-                {% if translation.lang == "fr" %}Français{% else %}English{% endif %}
-              </a>
-            {% endfor %}
-          </span>
+        {% assign translated_post = site.posts | where: "translation_key", page.translation_key | where: "lang", alternate_lang | first %}
+        {% if translated_post %}
+          <span class="meta-sep post-translation" aria-hidden="true">·</span>
+          <a class="post-translation" href="{{ translated_post.url | relative_url }}" lang="{{ alternate_lang }}" hreflang="{{ alternate_lang }}">{{ label_translation }}</a>
         {% endif %}
       {% endif %}
     </div>
 
     <h1 class="post-title p-name" itemprop="name headline">{{ page.title | escape }}</h1>
 
-    {% capture summary %}{% include post-summary.html post=page limit=400 %}{% endcapture %}
+    {% capture summary %}{% include post-summary.html post=page limit=400 description_only=true %}{% endcapture %}
     {% assign summary = summary | strip %}
     {% if summary != "" %}
       <p class="post-summary">{{ summary }}</p>
@@ -173,7 +168,7 @@ layout: default
   {% endunless %}
 
   <div class="post-content e-content" itemprop="articleBody">
-    {{ rendered_content }}
+    {% include scrollable-tables.html content=rendered_content %}
   </div>
 
   <footer class="post-footer">

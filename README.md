@@ -6,6 +6,7 @@
 - **English homepage:** https://bakodramane.github.io/ai-official-statistics/
 - **French homepage:** https://bakodramane.github.io/ai-official-statistics/fr/accueil/
 - **English articles:** /en/ · **French articles:** /fr/
+- **Search the bilingual archive:** /archive/ (English interface) · /archive-fr/ (French interface)
 - **RSS feed:** /feed.xml
 - **Professional portfolio:** https://bakodramane.github.io/
 

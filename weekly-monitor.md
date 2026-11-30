@@ -21,32 +21,26 @@ translation_fr: /fr/
 
 <section class="section">
   <div class="section__heading section__heading--inline">
-    <div>
-      <p class="eyebrow">English</p>
-      <h2>Latest monitor updates</h2>
-    </div>
+    <h2>Latest English updates</h2>
     <a class="section-link" href="{{ '/en/' | relative_url }}">All English posts →</a>
   </div>
   <div class="post-list">
     {% assign english_posts = site.posts | where: "lang", "en" %}
     {% for post in english_posts limit: 12 %}
-      {% include post-card.html post=post excerpt_limit=210 heading_level="h2" %}
+      {% include post-card.html post=post excerpt_limit=210 %}
     {% endfor %}
   </div>
 </section>
 
-<section class="section">
+<section class="section" lang="fr">
   <div class="section__heading section__heading--inline">
-    <div>
-      <p class="eyebrow">Français</p>
-      <h2>Dernières mises à jour</h2>
-    </div>
+    <h2>Dernières mises à jour en français</h2>
     <a class="section-link" href="{{ '/fr/' | relative_url }}">Tous les articles en français →</a>
   </div>
   <div class="post-list">
     {% assign french_posts = site.posts | where: "lang", "fr" %}
     {% for post in french_posts limit: 6 %}
-      {% include post-card.html post=post excerpt_limit=210 heading_level="h2" date_format="%d/%m/%Y" %}
+      {% include post-card.html post=post excerpt_limit=210 %}
     {% endfor %}
   </div>
 </section>

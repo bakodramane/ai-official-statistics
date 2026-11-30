@@ -9,28 +9,25 @@ translation_fr: /fr/accueil/
 {% assign english_posts = site.posts | where: "lang", "en" %}
 
 <section class="hero">
-  <p class="eyebrow">Independent bilingual research monitor</p>
   <h1>AI for Official Statistics</h1>
-  <p class="hero__lede">Practical, source-grounded perspectives on AI tools, methods and governance for statistical offices, survey practitioners and data scientists.</p>
-  <p class="hero__positioning">Written and curated by <a href="https://bakodramane.github.io/about/">Dramane Bako</a>, statistician and data scientist.</p>
-  <div class="hero__actions">
-    <a class="button button--primary" href="{{ '/weekly-monitor/' | relative_url }}">Weekly Monitor</a>
-    <a class="button" href="{{ '/topics/' | relative_url }}">Explore topics</a>
-    <a class="button" href="{{ '/feed.xml' | relative_url }}">RSS feed</a>
-    <a class="button button--quiet" href="{{ '/fr/accueil/' | relative_url }}" hreflang="fr">Lire en français →</a>
-  </div>
+  <p class="hero__lede">Independent, bilingual analysis of AI tools, methods and governance for surveys, censuses and administrative data.</p>
+  <p class="hero__positioning">By <a href="{{ '/about/' | relative_url }}">Dramane Bako</a> <span aria-hidden="true">·</span> <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></p>
 </section>
+
+{% if english_posts.first %}
+<section class="section home-latest">
+  <h2 class="eyebrow">Latest issue</h2>
+  {% include post-card.html post=english_posts.first featured=true excerpt_limit=300 %}
+</section>
+{% endif %}
 
 <section class="section">
   <div class="section__heading section__heading--inline">
-    <div>
-      <p class="eyebrow">Latest writing</p>
-      <h2>Recent English articles</h2>
-    </div>
+    <h2>Recent articles</h2>
     <a class="section-link" href="{{ '/en/' | relative_url }}">All English articles →</a>
   </div>
   <div class="post-list">
-    {% for post in english_posts limit: 8 %}
+    {% for post in english_posts offset: 1 limit: 4 %}
       {% include post-card.html post=post excerpt_limit=180 %}
     {% endfor %}
   </div>
@@ -38,15 +35,12 @@ translation_fr: /fr/accueil/
 
 <section class="section">
   <div class="section__heading section__heading--inline">
-    <div>
-      <p class="eyebrow">Reference sections</p>
-      <h2>Knowledge Hub</h2>
-    </div>
+    <h2>Knowledge Hub</h2>
     <a class="section-link" href="{{ '/knowledge-hub/' | relative_url }}">All resources →</a>
   </div>
   <div class="resource-grid">
     <article class="resource-card">
-      <h3><a href="{{ '/methods/' | relative_url }}">Methods and use cases</a></h3>
+      <h3><a href="{{ '/methods/' | relative_url }}">Methods</a></h3>
       <p>Survey-aware machine learning, data validation and AI tools across the statistical production cycle.</p>
     </article>
     <article class="resource-card">
@@ -58,17 +52,8 @@ translation_fr: /fr/accueil/
       <p>Open-source tooling, libraries and reproducible workflows for statistical teams.</p>
     </article>
     <article class="resource-card">
-      <h3><a href="{{ '/archive/' | relative_url }}">Topics and archives</a></h3>
-      <p>Browse all {{ site.posts.size }} source-grounded articles by keyword, language or date.</p>
+      <h3><a href="{{ '/topics/' | relative_url }}">Topics</a></h3>
+      <p>Browse articles on survey design, data quality, governance and other themes.</p>
     </article>
   </div>
-</section>
-
-<section class="section callout">
-  <div>
-    <p class="eyebrow">The author</p>
-    <h2>Statistical rigour meets practical AI</h2>
-    <p>Explore the research, publications and open-source applications behind this blog.</p>
-  </div>
-  <a class="button button--primary" href="https://bakodramane.github.io/">Professional portfolio ↗</a>
 </section>
