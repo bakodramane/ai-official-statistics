@@ -1,23 +1,22 @@
 # AI for Official Statistics
 
-**A bilingual, independent knowledge hub on AI for surveys, censuses, administrative data and official statistics, by Dramane Bako.**
+**An independent, bilingual knowledge hub on responsible AI for surveys, censuses, administrative data and official statistics, by Dramane Bako.**
 
-- **Blog URL (after GitHub Pages activation):** https://bakodramane.github.io/ai-official-statistics/
-- **English homepage:** https://bakodramane.github.io/ai-official-statistics/
-- **French homepage:** https://bakodramane.github.io/ai-official-statistics/fr/accueil/
-- **English articles:** /en/ · **French articles:** /fr/
-- **RSS feed:** /feed.xml
-- **Professional portfolio:** https://bakodramane.github.io/
+The site brings together evidence-led updates, methods, practical use cases and governance resources for statisticians, national statistical offices, researchers and development practitioners. It emphasises source quality, reproducibility, privacy, statistical validity and human oversight.
 
-This repository contains the complete historical bilingual AI blog from the professional website, including 125 post-source files and the Jekyll knowledge hub. The original post permalinks and translation metadata have been preserved. The content and site source were transferred with exact Git blob SHA matches.
+## Read and follow
 
-## Enable GitHub Pages (one-time)
+- [English homepage](https://bakodramane.github.io/ai-official-statistics/)
+- [Accueil en français](https://bakodramane.github.io/ai-official-statistics/fr/accueil/)
+- [English articles](https://bakodramane.github.io/ai-official-statistics/en/) · [Articles en français](https://bakodramane.github.io/ai-official-statistics/fr/)
+- [RSS feed](https://bakodramane.github.io/ai-official-statistics/feed.xml)
+- [Professional portfolio](https://bakodramane.github.io/)
 
-Go to this repository's **Settings → Pages → Build and deployment** and choose **Deploy from a branch**, with **Branch: main** and **Folder: /(root)**. Save. The public site can then be verified at the blog URL above.
+Explore weekly developments, methods, tools, practical applications and resources through the site's navigation. The blog expresses personal views and does not represent FAO or any other institution.
 
-The source is built with Jekyll and GitHub Pages, using `url: https://bakodramane.github.io` and `baseurl: /ai-official-statistics` in `_config.yml`.
+## Source and development
 
-## Development and validation
+The site uses Jekyll and GitHub Pages. Historical bilingual posts and their translation metadata are maintained in `_posts/`. To develop or validate the site locally:
 
 ```bash
 bundle install
@@ -26,16 +25,10 @@ bundle exec jekyll build
 python3 scripts/check_site_links.py _site --baseurl /ai-official-statistics
 ```
 
-GitHub Actions runs the build, project-baseurl link checker and EN/FR archive and RSS checks on updates to `main` and on pull requests.
+GitHub Actions runs build, project-baseurl link, archive and RSS checks. The configured site base URL is `/ai-official-statistics`.
 
-## Editorial workflow
+## Contributions and editorial standards
 
-Post conventions (front matter, translation pairs, tags, sources, tone) are in [docs/content-guidelines.md](docs/content-guidelines.md).
+Suggestions, corrections and source recommendations are welcome via [GitHub Issues](https://github.com/bakodramane/ai-official-statistics/issues). Please link to credible primary sources and explain their relevance to statistical production. See [content guidelines](docs/content-guidelines.md) and [maintainer workflow](docs/maintainer-workflow.md) for publication and translation conventions.
 
-The existing ChatGPT weekly bilingual AI update automation has been retargeted to this repository. It remains scheduled for Mondays at 09:00 Europe/Rome and prepares an English/French pair in a review branch without merging or publishing the posts directly. Preserve the `translation_key`, `lang`, French permalinks and source-quality controls.
-
-## Portfolio migration dependency
-
-The professional portfolio cutover is staged separately in [PR #34](https://github.com/bakodramane/bakodramane.github.io/pull/34). **Only merge PR #34 after this blog URL and RSS are live**, to avoid forwarding old public article URLs to an unpublished site.
-
-The blog expresses personal views and does not represent FAO or any other institution.
+See [LICENSE](LICENSE) for repository licensing; respect the rights and terms of third-party material cited in posts.
