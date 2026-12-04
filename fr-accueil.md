@@ -12,7 +12,7 @@ translation_fr: /fr/accueil/
 <section class="hero">
   <h1>L'IA pour la statistique officielle</h1>
   <p class="hero__lede">Veille indépendante et bilingue sur les outils, les méthodes et la gouvernance de l’IA pour les enquêtes, les recensements et les données administratives.</p>
-  <p class="hero__positioning">Par <a href="{{ '/about-fr/' | relative_url }}">Dramane Bako</a> <span aria-hidden="true">·</span> <a href="{{ '/feed.xml' | relative_url }}">Flux RSS</a></p>
+  <p class="hero__positioning"><a href="{{ '/feed.xml' | relative_url }}">Flux RSS</a></p>
 </section>
 
 {% if french_posts.first %}
