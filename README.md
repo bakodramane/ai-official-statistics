@@ -9,6 +9,7 @@ The site brings together evidence-led updates, methods, practical use cases and 
 - [English homepage](https://bakodramane.github.io/ai-official-statistics/)
 - [Accueil en français](https://bakodramane.github.io/ai-official-statistics/fr/accueil/)
 - [English articles](https://bakodramane.github.io/ai-official-statistics/en/) · [Articles en français](https://bakodramane.github.io/ai-official-statistics/fr/)
+- [Search the archive](https://bakodramane.github.io/ai-official-statistics/archive/) · [Rechercher dans les archives](https://bakodramane.github.io/ai-official-statistics/archive-fr/)
 - [RSS feed](https://bakodramane.github.io/ai-official-statistics/feed.xml)
 - [Professional portfolio](https://bakodramane.github.io/)
 

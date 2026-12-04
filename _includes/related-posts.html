@@ -1,28 +1,35 @@
-{% assign label_related = include.label | default: "Related posts" %}
-{% assign label_read = include.read_label | default: "Read more" %}
+{% assign label_related = include.label | default: "Related articles" %}
+{% assign post_lang = page.lang | default: "en" %}
 {% assign related_count = 0 %}
 
-<section class="post-related" aria-labelledby="related-posts-heading">
-  <h2 id="related-posts-heading">{{ label_related }}</h2>
-  <div class="post-grid post-grid--related">
-    {% for candidate in site.posts %}
-      {% if related_count < 3 and candidate.url != page.url and candidate.lang == page.lang %}
-        {% assign is_related = false %}
-        {% for tag in page.tags %}
-          {% if candidate.tags contains tag %}
-            {% assign is_related = true %}
-          {% endif %}
-        {% endfor %}
-        {% for category in page.categories %}
-          {% if candidate.categories contains category %}
-            {% assign is_related = true %}
-          {% endif %}
-        {% endfor %}
-        {% if is_related %}
-          {% include post-card.html post=candidate excerpt_limit=150 tag_limit=3 read_label=label_read %}
-          {% assign related_count = related_count | plus: 1 %}
+{% capture related_items %}
+  {% for candidate in site.posts %}
+    {% assign cand_lang = candidate.lang | default: "en" %}
+    {% if related_count < 3 and candidate.url != page.url and cand_lang == post_lang %}
+      {% assign is_related = false %}
+      {% for tag in page.tags %}
+        {% if candidate.tags contains tag %}
+          {% assign is_related = true %}
         {% endif %}
+      {% endfor %}
+      {% for category in page.categories %}
+        {% if candidate.categories contains category %}
+          {% assign is_related = true %}
+        {% endif %}
+      {% endfor %}
+      {% if is_related %}
+        {% include post-card.html post=candidate excerpt_limit=140 date_format=include.date_format compact=true %}
+        {% assign related_count = related_count | plus: 1 %}
       {% endif %}
-    {% endfor %}
-  </div>
-</section>
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+
+{% if related_count > 0 %}
+  <section class="post-related" aria-labelledby="related-posts-heading">
+    <h2 id="related-posts-heading">{{ label_related }}</h2>
+    <div class="post-list post-list--related">
+      {{ related_items }}
+    </div>
+  </section>
+{% endif %}

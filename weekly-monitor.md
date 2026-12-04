@@ -14,39 +14,33 @@ translation_fr: /fr/
   <div>
     <p class="eyebrow">Follow</p>
     <h2>Subscribe to new updates</h2>
-    <p>Use the RSS feed to follow each new weekly monitor entry as it is published.</p>
+    <p>Use the RSS feed to follow each weekly monitor entry as it is published.</p>
   </div>
   <a class="button button--primary" href="{{ '/feed.xml' | relative_url }}">Subscribe via RSS</a>
 </section>
 
 <section class="section">
   <div class="section__heading section__heading--inline">
-    <div>
-      <p class="eyebrow">English</p>
-      <h2>Latest monitor updates</h2>
-    </div>
-    <a class="section-link" href="{{ '/en/' | relative_url }}">All English posts</a>
+    <h2>Latest English updates</h2>
+    <a class="section-link" href="{{ '/en/' | relative_url }}">All English posts →</a>
   </div>
-  <div class="archive-list archive-list--cards">
+  <div class="post-list">
     {% assign english_posts = site.posts | where: "lang", "en" %}
     {% for post in english_posts limit: 12 %}
-      {% include post-card.html post=post excerpt_limit=210 tag_limit=4 heading_level="h2" %}
+      {% include post-card.html post=post excerpt_limit=210 %}
     {% endfor %}
   </div>
 </section>
 
-<section class="section">
+<section class="section" lang="fr">
   <div class="section__heading section__heading--inline">
-    <div>
-      <p class="eyebrow">Français</p>
-      <h2>Dernières mises à jour</h2>
-    </div>
-    <a class="section-link" href="{{ '/fr/' | relative_url }}">Tous les articles en français</a>
+    <h2>Dernières mises à jour en français</h2>
+    <a class="section-link" href="{{ '/fr/' | relative_url }}">Tous les articles en français →</a>
   </div>
-  <div class="archive-list archive-list--cards">
+  <div class="post-list">
     {% assign french_posts = site.posts | where: "lang", "fr" %}
     {% for post in french_posts limit: 6 %}
-      {% include post-card.html post=post excerpt_limit=210 tag_limit=4 heading_level="h2" date_format="%d/%m/%Y" %}
+      {% include post-card.html post=post excerpt_limit=210 %}
     {% endfor %}
   </div>
 </section>

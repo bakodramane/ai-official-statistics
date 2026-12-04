@@ -1,53 +1,41 @@
 {% assign post_item = include.post %}
 {% assign excerpt_limit = include.excerpt_limit | default: 190 %}
-{% assign tag_limit = include.tag_limit | default: 4 %}
-{% if include.read_label %}
-  {% assign read_label = include.read_label %}
-{% elsif post_item.lang == "fr" %}
-  {% assign read_label = "Lire la suite" %}
+{% assign post_lang = post_item.lang | default: "en" %}
+{% if post_lang == "fr" %}
+  {% assign default_date_format = "%d/%m/%Y" %}
+  {% assign reading_label = "min" %}
 {% else %}
-  {% assign read_label = "Read more" %}
+  {% assign default_date_format = "%B %-d, %Y" %}
+  {% assign reading_label = "min read" %}
 {% endif %}
-{% assign date_format = include.date_format | default: "%B %-d, %Y" %}
-{% assign search_text = post_item.title | append: " " | append: post_item.description | append: " " | append: post_item.tags | append: " " | append: post_item.categories | downcase | escape %}
-
-<article class="post-card" data-search="{{ search_text }}" data-lang="{{ post_item.lang }}">
+{% assign date_format = include.date_format | default: default_date_format %}
+{% assign word_count = post_item.content | strip_html | split: " " | size %}
+{% assign reading_minutes = word_count | divided_by: 200 %}
+{% assign reading_remainder = word_count | modulo: 200 %}
+{% if reading_remainder > 0 %}{% assign reading_minutes = reading_minutes | plus: 1 %}{% endif %}
+{% if reading_minutes < 1 %}{% assign reading_minutes = 1 %}{% endif %}
+<article class="post-card{% if include.compact %} post-card--compact{% endif %}{% if include.featured %} post-card--featured{% endif %}" lang="{{ post_lang }}"{% if include.searchable %} data-search="{{ post_item.tags | join: ' ' | escape }} {{ post_item.categories | join: ' ' | escape }}"{% endif %}>
   <p class="post-card__meta">
     <time datetime="{{ post_item.date | date_to_xmlschema }}">{{ post_item.date | date: date_format }}</time>
-    {% if post_item.lang %}
-      <span class="language-pill" lang="{{ post_item.lang }}">
-        {% if post_item.lang == "fr" %}Français{% else %}English{% endif %}
-      </span>
+    <span class="meta-sep" aria-hidden="true">·</span>
+    <span>{{ reading_minutes }} {{ reading_label }}</span>
+    {% if include.show_lang %}
+      <span class="meta-sep" aria-hidden="true">·</span>
+      <span class="language-tag">{% if post_lang == "fr" %}FR{% else %}EN{% endif %}</span>
     {% endif %}
   </p>
 
   {% if include.heading_level == "h2" %}
-    <h2><a href="{{ post_item.url | relative_url }}">{{ post_item.title | escape }}</a></h2>
+    <h2 class="post-card__title"><a href="{{ post_item.url | relative_url }}">{{ post_item.title | escape }}</a></h2>
   {% else %}
-    <h3><a href="{{ post_item.url | relative_url }}">{{ post_item.title | escape }}</a></h3>
+    <h3 class="post-card__title"><a href="{{ post_item.url | relative_url }}">{{ post_item.title | escape }}</a></h3>
   {% endif %}
 
-  {% capture summary %}{% include post-summary.html post=post_item limit=excerpt_limit %}{% endcapture %}
-  {% assign summary = summary | strip %}
-  {% if summary != "" %}
-    <p>{{ summary }}</p>
-  {% endif %}
-
-  {% if post_item.categories.size > 0 %}
-    <div class="meta-list" aria-label="Categories">
-      {% for category in post_item.categories limit: 3 %}
-        <span class="meta-badge">{{ category }}</span>
-      {% endfor %}
-    </div>
-  {% endif %}
-
-  {% if post_item.tags.size > 0 %}
-    <div class="tag-list" aria-label="Tags">
-      {% for tag in post_item.tags limit: tag_limit %}
-        <span>{{ tag }}</span>
-      {% endfor %}
-    </div>
-  {% endif %}
-
-  <p class="post-card__action"><a class="read-more" href="{{ post_item.url | relative_url }}">{{ read_label }}</a></p>
+  {% unless include.hide_summary %}
+    {% capture summary %}{% include post-summary.html post=post_item limit=excerpt_limit %}{% endcapture %}
+    {% assign summary = summary | strip %}
+    {% if summary != "" %}
+      <p class="post-card__summary">{{ summary }}</p>
+    {% endif %}
+  {% endunless %}
 </article>

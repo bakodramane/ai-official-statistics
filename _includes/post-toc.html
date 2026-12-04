@@ -1,19 +1,30 @@
 {% assign toc_label = include.label | default: "On this page" %}
+{% assign sections_label = include.sections_label | default: "sections" %}
 {% assign headings = include.content | split: '<h2 id="' %}
+{% assign heading_count = headings.size | minus: 1 %}
+{% assign min_headings = 3 %}
+{% if include.open == true %}
+  {% assign min_headings = 1 %}
+{% endif %}
 
-{% if headings.size > 1 %}
-  <nav class="post-toc" aria-labelledby="post-toc-heading">
-    <h2 id="post-toc-heading">{{ toc_label }}</h2>
-    <ol>
-      {% for heading in headings offset: 1 %}
-        {% assign heading_id = heading | split: '"' | first %}
-        {% assign heading_line = heading | split: '</h2>' | first %}
-        {% assign heading_markup = heading_line | remove_first: heading_id | remove_first: '">' %}
-        {% assign heading_text = heading_markup | strip_html | strip %}
-        {% if heading_id and heading_text %}
-          <li><a href="#{{ heading_id }}">{{ heading_text }}</a></li>
-        {% endif %}
-      {% endfor %}
-    </ol>
+{% if heading_count >= min_headings %}
+  <nav class="post-toc" aria-label="{{ toc_label }}">
+    <details{% if include.open == true %} open{% endif %}>
+      <summary class="post-toc__summary">
+        <span class="post-toc__title">{{ toc_label }}</span>
+        <span class="post-toc__count">{{ heading_count }} {{ sections_label }}</span>
+      </summary>
+      <ol>
+        {% for heading in headings offset: 1 %}
+          {% assign heading_id = heading | split: '"' | first %}
+          {% assign heading_line = heading | split: '</h2>' | first %}
+          {% assign heading_markup = heading_line | remove_first: heading_id | remove_first: '">' %}
+          {% assign heading_text = heading_markup | strip_html | strip %}
+          {% if heading_id != "" and heading_text != "" %}
+            <li><a href="#{{ heading_id }}">{{ heading_text }}</a></li>
+          {% endif %}
+        {% endfor %}
+      </ol>
+    </details>
   </nav>
 {% endif %}

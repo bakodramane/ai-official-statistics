@@ -29,6 +29,10 @@ class LinkParser(HTMLParser):
             self.ids.add(a["name"])
         if tag == "a" and a.get("href"):
             self.links.append((a["href"], self.getpos()[0]))
+        if tag == "link" and a.get("rel") == "alternate" and a.get("hreflang") and a.get("href"):
+            self.links.append((a["href"], self.getpos()[0]))
+        if tag == "script" and a.get("src"):
+            self.links.append((a["src"], self.getpos()[0]))
 
 def main() -> int:
     parser = argparse.ArgumentParser()
