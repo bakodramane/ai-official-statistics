@@ -63,6 +63,12 @@ jobs:
           python3 scripts/check_migration.py _site
           --site-url "${{ steps.origin.outputs.url }}" --baseurl "${{ steps.origin.outputs.baseurl }}"
           --inventory "$RUNNER_TEMP/inventory.csv"
+      - name: URL map covers every built page (activation PR only)
+        if: github.head_ref == 'claude/aiforstats-activation'
+        run: >
+          python3 scripts/check_migration.py _site
+          --site-url "${{ steps.origin.outputs.url }}" --baseurl "${{ steps.origin.outputs.baseurl }}"
+          --inventory "$RUNNER_TEMP/inventory.csv" --require-complete-map
       - name: Confirm article archive and feeds
         run: |
           test -f _site/index.html
