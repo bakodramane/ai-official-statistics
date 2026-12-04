@@ -2,7 +2,7 @@
 
 Editorial and technical conventions for posts on **AI for Official Statistics**, the bilingual blog by Dramane Bako. The weekly English/French update and any one-off article should follow them.
 
-Write internal links with `relative_url` (for example `{{ '/archive/' | relative_url }}`). It adds whatever path prefix the site is served under — `/ai-official-statistics/` on the project URL today, none on https://aiforstats.org after the domain move — so links work on both. Never hard-code `https://bakodramane.github.io/ai-official-statistics/` or a bare `/archive/`.
+Write internal links with `relative_url` (for example `{{ '/archive/' | relative_url }}`). The site is served from the root of https://aiforstats.org; `relative_url` keeps links correct in local previews and in any future move. Never hard-code `https://bakodramane.github.io/ai-official-statistics/` (it only redirects). When an absolute URL is unavoidable, copy it from the live article on https://aiforstats.org.
 
 Every post needs a one-sentence `description`: it feeds post cards, search snippets, the RSS summary and the latest-articles strip on the portfolio homepage.
 

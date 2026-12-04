@@ -1,8 +1,10 @@
 title: "AI for Official Statistics | Dramane Bako"
 tagline: "Evidence-led AI insights for statistical systems"
 description: "A bilingual independent knowledge hub on responsible AI tools, methods and governance for surveys, censuses, administrative data and official statistics."
-url: "https://bakodramane.github.io"
-baseurl: "/ai-official-statistics"
+# Production origin. Must match the CNAME file. Previously served from
+# https://bakodramane.github.io/ai-official-statistics/ (GitHub Pages redirects it).
+url: "https://aiforstats.org"
+baseurl: ""
 theme: minima
 author:
   name: "Dramane Bako"

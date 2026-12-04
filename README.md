@@ -6,11 +6,11 @@ The site brings together evidence-led updates, methods, practical use cases and 
 
 ## Read and follow
 
-- [English homepage](https://bakodramane.github.io/ai-official-statistics/)
-- [Accueil en français](https://bakodramane.github.io/ai-official-statistics/fr/accueil/)
-- [English articles](https://bakodramane.github.io/ai-official-statistics/en/) · [Articles en français](https://bakodramane.github.io/ai-official-statistics/fr/)
-- [Search the archive](https://bakodramane.github.io/ai-official-statistics/archive/) · [Rechercher dans les archives](https://bakodramane.github.io/ai-official-statistics/archive-fr/)
-- [RSS feed](https://bakodramane.github.io/ai-official-statistics/feed.xml)
+- [English homepage](https://aiforstats.org/)
+- [Accueil en français](https://aiforstats.org/fr/accueil/)
+- [English articles](https://aiforstats.org/en/) · [Articles en français](https://aiforstats.org/fr/)
+- [Search the archive](https://aiforstats.org/archive/) · [Rechercher dans les archives](https://aiforstats.org/archive-fr/)
+- [RSS feed](https://aiforstats.org/feed.xml)
 - [Professional portfolio](https://bakodramane.github.io/)
 
 Explore weekly developments, methods, tools, practical applications and resources through the site's navigation. The blog expresses personal views and does not represent FAO or any other institution.
@@ -24,25 +24,17 @@ bundle install
 bundle exec jekyll serve
 JEKYLL_ENV=production bundle exec jekyll build
 bundle exec ruby scripts/jekyll_inventory.rb > /tmp/inventory.csv
-python3 scripts/check_site_links.py _site --baseurl /ai-official-statistics
-python3 scripts/check_migration.py _site --site-url https://bakodramane.github.io --baseurl /ai-official-statistics --inventory /tmp/inventory.csv
+python3 scripts/check_site_links.py _site --site-url https://aiforstats.org
+python3 scripts/check_migration.py _site --site-url https://aiforstats.org --inventory /tmp/inventory.csv
 python3 -m unittest discover -s tests
 python3 scripts/test_weekly_publication.py
-```
-
-To preview the site as it will be served from its custom domain (never publish this build as production):
-
-```bash
-bundle exec jekyll build --config _config.yml,_config.aiforstats.yml
-bundle exec ruby scripts/jekyll_inventory.rb _config.yml,_config.aiforstats.yml > /tmp/inventory.csv
-python3 scripts/check_migration.py _site --site-url https://aiforstats.org --inventory /tmp/inventory.csv
 ```
 
 GitHub Actions builds and checks both configurations on every pull request: internal links and anchors, canonical URLs, reciprocal hreflang, translation pairs, sitemap, feed IDs, robots.txt, mixed content, legacy-origin references, URL-map coverage and orphan pages. It never deploys; GitHub Pages publishes `main`.
 
 ## Domain migration
 
-The blog is moving to **https://aiforstats.org**. Plans, runbooks, the URL map and test evidence are in [docs/migration/](docs/migration/README.md). Until the activation pull request merges, the site is served from the project URL above.
+The blog is served from **https://aiforstats.org** (custom domain in the root `CNAME` file; DNS at Cloudflare). Former addresses under `https://bakodramane.github.io/ai-official-statistics/` redirect to the same path. Plans, runbooks, the URL map, test evidence and the rollback procedure are in [docs/migration/](docs/migration/README.md).
 
 ## Contributions and editorial standards
 
