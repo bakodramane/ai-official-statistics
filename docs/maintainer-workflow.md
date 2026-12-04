@@ -6,7 +6,11 @@ The existing weekly bilingual AI update automation prepares English/French post 
 
 ## Hosting
 
-GitHub Pages is configured for the repository's project base URL. For a new fork or if the deployment configuration must be restored, select Settings → Pages → Build and deployment → Deploy from a branch, with `main` and `/(root)` as appropriate for the fork; adjust `_config.yml` to the intended host and base URL, then validate links, RSS and translated pages.
+GitHub Pages publishes `main` with *Deploy from a branch*. The custom domain https://aiforstats.org is being introduced as described in [migration/README.md](migration/README.md): DNS lives in Cloudflare (DNS only), the domain is stored in the root `CNAME` file, and `url`/`baseurl` in `_config.yml` must always match it. Never disable Pages or delete `CNAME` without following [migration/ROLLBACK.md](migration/ROLLBACK.md).
+
+Before merging any pull request, both CI configurations (production and aiforstats.org) must pass. For a new fork or if the deployment configuration must be restored, select Settings → Pages → Build and deployment → Deploy from a branch, with `main` and `/(root)` as appropriate for the fork; adjust `_config.yml` to the intended host and base URL, then validate links, RSS and translated pages.
+
+Feed entry IDs for articles published before the move are frozen by `feed_migration` in `_config.yml`; never edit those values.
 
 ## Historical migration
 

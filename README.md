@@ -22,11 +22,27 @@ The site uses Jekyll and GitHub Pages. Historical bilingual posts and their tran
 ```bash
 bundle install
 bundle exec jekyll serve
-bundle exec jekyll build
+JEKYLL_ENV=production bundle exec jekyll build
+bundle exec ruby scripts/jekyll_inventory.rb > /tmp/inventory.csv
 python3 scripts/check_site_links.py _site --baseurl /ai-official-statistics
+python3 scripts/check_migration.py _site --site-url https://bakodramane.github.io --baseurl /ai-official-statistics --inventory /tmp/inventory.csv
+python3 -m unittest discover -s tests
+python3 scripts/test_weekly_publication.py
 ```
 
-GitHub Actions runs build, project-baseurl link, archive and RSS checks. The configured site base URL is `/ai-official-statistics`.
+To preview the site as it will be served from its custom domain (never publish this build as production):
+
+```bash
+bundle exec jekyll build --config _config.yml,_config.aiforstats.yml
+bundle exec ruby scripts/jekyll_inventory.rb _config.yml,_config.aiforstats.yml > /tmp/inventory.csv
+python3 scripts/check_migration.py _site --site-url https://aiforstats.org --inventory /tmp/inventory.csv
+```
+
+GitHub Actions builds and checks both configurations on every pull request: internal links and anchors, canonical URLs, reciprocal hreflang, translation pairs, sitemap, feed IDs, robots.txt, mixed content, legacy-origin references, URL-map coverage and orphan pages. It never deploys; GitHub Pages publishes `main`.
+
+## Domain migration
+
+The blog is moving to **https://aiforstats.org**. Plans, runbooks, the URL map and test evidence are in [docs/migration/](docs/migration/README.md). Until the activation pull request merges, the site is served from the project URL above.
 
 ## Contributions and editorial standards
 
