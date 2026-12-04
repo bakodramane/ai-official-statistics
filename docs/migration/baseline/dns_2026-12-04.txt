@@ -1,0 +1,15 @@
+# Public DNS for aiforstats.org, observed 2026-12-04 ~13:40 UTC via Cloudflare
+# DNS-over-HTTPS (https://cloudflare-dns.com/dns-query). Read-only observation;
+# the Cloudflare dashboard was not accessed. Re-capture before cutover.
+aiforstats.org.            NS     galilea.ns.cloudflare.com.
+aiforstats.org.            NS     khalid.ns.cloudflare.com.
+aiforstats.org.            A      (none — NOERROR, no answer)
+aiforstats.org.            AAAA   (none)
+aiforstats.org.            CNAME  (none)
+aiforstats.org.            MX     (none)
+aiforstats.org.            TXT    (none)
+aiforstats.org.            CAA    (none)
+aiforstats.org.            DS     (none at .org parent — DNSSEC not enabled)
+www.aiforstats.org.        A/CNAME/TXT (none)
+_github-pages-challenge-bakodramane.aiforstats.org.  TXT  (present; value redacted here — GitHub Pages domain-verification challenge for account bakodramane)
+# HTTP: http://aiforstats.org/ and https://aiforstats.org/ do not resolve (no A/AAAA records).

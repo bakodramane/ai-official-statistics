@@ -1,0 +1,7 @@
+# Overlay for a build at the target custom domain, used by CI and for local
+# previews before the production cutover:
+#   bundle exec jekyll build --config _config.yml,_config.aiforstats.yml
+# After the activation PR merges, _config.yml carries the same values and this
+# overlay becomes a no-op. Never publish a preview build as production.
+url: "https://aiforstats.org"
+baseurl: ""

@@ -1,0 +1,5 @@
+# Add to any non-production build that might be served publicly (for example a
+# preview deployment) to keep it out of search engines:
+#   bundle exec jekyll build --config _config.yml,_config.aiforstats.yml,_config.preview.yml
+# Adds <meta name="robots" content="noindex, nofollow"> and a disallow-all robots.txt.
+noindex: true

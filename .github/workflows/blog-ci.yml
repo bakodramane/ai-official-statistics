@@ -1,5 +1,7 @@
 name: AI blog — build and link checks
 
+# Verification only: this workflow never deploys. GitHub Pages publishes `main`
+# through its own branch build ("pages build and deployment").
 on:
   push:
     branches: [main]
@@ -8,20 +10,59 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: blog-ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-and-check:
+    name: ${{ matrix.name }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # What GitHub Pages publishes from _config.yml today.
+          - name: Production configuration
+            configs: _config.yml
+          # The same tree built for the custom domain, so cutover regressions
+          # surface before activation. A no-op duplicate once activated.
+          - name: aiforstats.org configuration
+            configs: _config.yml,_config.aiforstats.yml
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Install Ruby
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.3'
           bundler-cache: true
+      - name: Resolve site origin for this configuration
+        id: origin
+        run: |
+          bundle exec ruby -ryaml -rdate -e '
+            c = ENV["CONFIGS"].split(",").map { |f| YAML.safe_load_file(f, permitted_classes: [Date]) }.reduce(:merge)
+            puts "url=#{c["url"]}"
+            puts "baseurl=#{c["baseurl"]}"' >> "$GITHUB_OUTPUT"
+          cat "$GITHUB_OUTPUT"
+        env:
+          CONFIGS: ${{ matrix.configs }}
       - name: Build Jekyll blog
-        run: bundle exec jekyll build
-      - name: Validate internal links under project baseurl
-        run: python3 scripts/check_site_links.py _site --baseurl /ai-official-statistics
+        run: bundle exec jekyll build --config "${{ matrix.configs }}"
+        env:
+          JEKYLL_ENV: production
+      - name: Inventory posts and pages as Jekyll resolves them
+        run: bundle exec ruby scripts/jekyll_inventory.rb "${{ matrix.configs }}" > "$RUNNER_TEMP/inventory.csv"
+      - name: Validate internal links and anchors
+        run: >
+          python3 scripts/check_site_links.py _site
+          --site-url "${{ steps.origin.outputs.url }}" --baseurl "${{ steps.origin.outputs.baseurl }}"
+      - name: SEO, feed, translation and URL-continuity checks
+        run: >
+          python3 scripts/check_migration.py _site
+          --site-url "${{ steps.origin.outputs.url }}" --baseurl "${{ steps.origin.outputs.baseurl }}"
+          --inventory "$RUNNER_TEMP/inventory.csv"
       - name: Confirm article archive and feeds
         run: |
           test -f _site/index.html
@@ -31,5 +72,25 @@ jobs:
           test -f _site/archive/index.html
           test -f _site/archive-fr/index.html
           test -f _site/feed.xml
+          test -f _site/robots.txt
           test -f _site/404.html
           test ! -e _site/README.md
+          test ! -e _site/docs
+          test ! -e _site/tests
+
+  tests:
+    name: Checker unit tests and weekly publication rehearsal
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+      - name: Unit tests for the release checks
+        run: python3 -m unittest discover -s tests -v
+      - name: Rehearse a bilingual weekly publication on aiforstats.org (fixture, not published)
+        run: python3 scripts/test_weekly_publication.py
