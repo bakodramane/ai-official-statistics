@@ -1,5 +1,14 @@
 # Deployment and migration cutover
 
+> **Current work: move to https://aiforstats.org.** Follow [migration/CUTOVER_CHECKLIST.md](migration/CUTOVER_CHECKLIST.md). The record below covers the earlier split of the blog from the portfolio (completed 17 November 2026) and is kept for history.
+
+## Hosting today
+
+- GitHub Pages, *Deploy from a branch*: `main`, `/ (root)`; GitHub's *pages build and deployment* workflow publishes each push to `main`.
+- `.github/workflows/blog-ci.yml` only verifies; it never deploys.
+
+# Earlier migration: portfolio split (November 2026)
+
 ## Already completed
 
 - [x] Public repository `bakodramane/ai-official-statistics` created.

@@ -17,9 +17,18 @@ social:
     - "https://bakodramane.github.io/"
     - "https://www.linkedin.com/in/bakodramane/"
     - "https://github.com/bakodramane"
-logo: "https://bakodramane.github.io/ai-official-statistics/assets/img/social-preview.png"
-image: "https://bakodramane.github.io/ai-official-statistics/assets/img/social-preview.png"
+# Relative paths: jekyll-seo-tag turns them into absolute URLs on the configured
+# origin, so they follow url/baseurl and need no change during a domain move.
+logo: "/assets/img/social-preview.png"
+image: "/assets/img/social-preview.png"
 markdown: kramdown
+# Domain migration (see docs/migration/). Feed entries published on or before
+# `legacy_ids_until` keep the Atom <id> they had under the legacy origin, so feed
+# readers do not show those articles again after the move to aiforstats.org.
+# Atom IDs are permanent identifiers, not links: never change these values.
+feed_migration:
+  legacy_id_base: "https://bakodramane.github.io/ai-official-statistics"
+  legacy_ids_until: 2026-11-30
 permalink: /:year/:month/:day/:title/
 header_pages:
   - weekly-monitor.md
@@ -52,3 +61,4 @@ exclude:
   - vendor
   - docs
   - scripts
+  - tests

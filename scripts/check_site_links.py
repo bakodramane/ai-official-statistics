@@ -13,7 +13,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 import sys
 
-SITE_HOSTS = {"bakodramane.github.io"}
+DEFAULT_SITE_URL = "https://bakodramane.github.io"
 
 class LinkParser(HTMLParser):
     def __init__(self):
@@ -38,7 +38,11 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("site_dir", type=Path, nargs="?", default=Path("_site"))
     parser.add_argument("--baseurl", default="", help="GitHub Pages project path, e.g. /ai-official-statistics")
+    parser.add_argument("--site-url", default=DEFAULT_SITE_URL,
+                        help="scheme and host the site is built for, e.g. https://aiforstats.org")
     args = parser.parse_args()
+    host = urlsplit(args.site_url).netloc
+    SITE_HOSTS = {host, "www." + host} if not host.startswith("www.") else {host}
     baseurl = "/" + args.baseurl.strip("/") if args.baseurl.strip("/") else ""
     site = args.site_dir.resolve()
     html = sorted(site.rglob("*.html"))

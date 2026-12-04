@@ -4,3 +4,5 @@ _site/
 .jekyll-metadata
 vendor/
 /index.html
+.bundle/
+__pycache__/

@@ -1,3 +1,9 @@
+{%- comment -%}
+  hreflang alternates. Posts pair through translation_key. Pages pair through
+  translation_en/translation_fr, but only when the counterpart page points back:
+  hreflang must be reciprocal, whereas the header language switch may still
+  offer the nearest equivalent page (for example /weekly-monitor/ -> /fr/).
+{%- endcomment -%}
 {% assign english_url = page.translation_en %}
 {% assign french_url = page.translation_fr %}
 {% if page.translation_key %}
@@ -7,7 +13,16 @@
     {% if translation.lang == "en" %}<link rel="alternate" hreflang="x-default" href="{{ translation.url | absolute_url }}">{% endif %}
   {% endfor %}
 {% elsif english_url and french_url %}
+  {% if page.lang == "fr" %}
+    {% assign counterpart = site.pages | where: "url", english_url | first %}
+    {% assign counterpart_back = counterpart.translation_fr %}
+  {% else %}
+    {% assign counterpart = site.pages | where: "url", french_url | first %}
+    {% assign counterpart_back = counterpart.translation_en %}
+  {% endif %}
+  {% if counterpart and counterpart_back == page.url %}
   <link rel="alternate" hreflang="en" href="{{ english_url | absolute_url }}">
   <link rel="alternate" hreflang="fr" href="{{ french_url | absolute_url }}">
   <link rel="alternate" hreflang="x-default" href="{{ english_url | absolute_url }}">
+  {% endif %}
 {% endif %}

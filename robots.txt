@@ -1,0 +1,15 @@
+---
+layout: null
+sitemap: false
+permalink: /robots.txt
+---
+{% if site.noindex -%}
+# Preview build: not for indexing.
+User-agent: *
+Disallow: /
+{%- else -%}
+User-agent: *
+Allow: /
+
+Sitemap: {{ "/sitemap.xml" | absolute_url }}
+{%- endif %}
