@@ -11,7 +11,7 @@ translation_fr: /fr/accueil/
 <section class="hero">
   <h1>AI for Official Statistics</h1>
   <p class="hero__lede">Independent, bilingual analysis of AI tools, methods and governance for surveys, censuses and administrative data.</p>
-  <p class="hero__positioning">By <a href="{{ '/about/' | relative_url }}">Dramane Bako</a> <span aria-hidden="true">·</span> <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></p>
+  <p class="hero__positioning"><a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></p>
 </section>
 
 {% if english_posts.first %}
