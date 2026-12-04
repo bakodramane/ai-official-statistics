@@ -279,7 +279,19 @@ def phase_post(all_urls: bool) -> bool:
           header(headers, "location"))
 
     rows = list(csv.DictReader((ROOT / "docs" / "migration" / "URL_MAP.csv").read_text(encoding="utf-8").splitlines()))
-    stubs = [r for r in rows if r["scope"] == "portfolio" and r["type"].startswith("legacy-")]
+    # The pre-split portfolio feed is a real Atom feed (it cannot redirect), not
+    # a meta-refresh stub: check it separately.
+    stubs = [r for r in rows if r["scope"] == "portfolio" and r["type"].startswith("legacy-")
+             and r["type"] != "legacy-feed"]
+    for row in (r for r in rows if r["scope"] == "portfolio" and r["type"] == "legacy-feed"):
+        status, headers, body = fetch(row["old_url"])
+        check("portfolio legacy feed still serves Atom", status == 200 and b"<feed" in body,
+              describe(status, headers))
+        if row["new_url"].encode() in body:
+            record("PASS", "portfolio legacy feed announces the new feed", row["new_url"])
+        else:
+            record("NOT VERIFIED", "portfolio legacy feed announces the new feed",
+                   "notice entry arrives with the portfolio PR (checklist step F)")
     for row in stubs if all_urls else stubs[:5]:
         status, _, body = fetch(row["old_url"])
         target = re.search(rb'content="0;url=([^"]+)"', body)
