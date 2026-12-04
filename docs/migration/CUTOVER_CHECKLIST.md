@@ -31,6 +31,18 @@ python3 scripts/smoke_test_live.py --phase dns
 
 - [ ] The blog at `https://bakodramane.github.io/ai-official-statistics/` still works (nothing has changed for readers yet).
 
+If your network blocks DNS-over-HTTPS (error mentioning `cloudflare-dns.com` or a TLS handshake failure), the script falls back to your computer's resolver and marks NS/TXT/CAA as NOT VERIFIED. Check those, and IPv6, by querying Cloudflare's public resolver directly (works in PowerShell and macOS/Linux terminals):
+
+```bash
+nslookup -type=AAAA aiforstats.org 1.1.1.1
+```
+
+```bash
+nslookup -type=TXT _github-pages-challenge-bakodramane.aiforstats.org 1.1.1.1
+```
+
+Use `--phase dns` until PR B is merged; `--phase post` stops with exit code 2 if run too early.
+
 ## C. Prepare the activation PR (PR B)
 
 - [ ] Update PR B with the latest `main` (GitHub → PR B → **Update branch**, or merge `main` into it). Resolve nothing by force-push.
