@@ -75,6 +75,15 @@ layout: default
   {% assign author_bio = "Dramane Bako writes about responsible AI, data science and official statistics, with a focus on practical applications for surveys, censuses, administrative data and agricultural statistics." %}
 {% endif %}
 
+{% if page.rubric == "perspectives" %}
+  {% assign label_section = "Perspectives" %}
+  {% if post_lang == "fr" %}
+    {% assign section_url = "/fr/perspectives/" %}
+  {% else %}
+    {% assign section_url = "/perspectives/" %}
+  {% endif %}
+{% endif %}
+
 <article class="post-detail h-entry" itemscope itemtype="https://schema.org/BlogPosting">
   <nav class="breadcrumb" aria-label="{{ label_breadcrumb }}">
     <a href="{{ home_url | relative_url }}">{{ label_home }}</a>
