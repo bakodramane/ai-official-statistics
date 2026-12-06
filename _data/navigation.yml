@@ -19,7 +19,7 @@ fr:
   - label: Accueil
     url: /fr/accueil/
   - label: Veille
-    url: /fr/
+    url: /fr/veille/
     posts: true
   - label: Perspectives
     url: /fr/perspectives/
@@ -29,5 +29,6 @@ fr:
     match: [/knowledge-hub-fr/, /topics-fr/, /methods-fr/, /use-cases-fr/, /tools-fr/, /resources-fr/]
   - label: Archives
     url: /archive-fr/
+    match: [/fr/]
   - label: À propos
     url: /about-fr/
