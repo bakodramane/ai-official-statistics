@@ -25,7 +25,7 @@ translation_fr: /fr/
     <a class="section-link" href="{{ '/en/' | relative_url }}">All English posts →</a>
   </div>
   <div class="post-list">
-    {% assign english_posts = site.posts | where: "lang", "en" %}
+    {% assign english_posts = site.posts | where: "lang", "en" | where_exp: "post", "post.rubric != 'perspectives'" %}
     {% for post in english_posts limit: 12 %}
       {% include post-card.html post=post excerpt_limit=210 %}
     {% endfor %}
@@ -38,7 +38,7 @@ translation_fr: /fr/
     <a class="section-link" href="{{ '/fr/' | relative_url }}">Tous les articles en français →</a>
   </div>
   <div class="post-list">
-    {% assign french_posts = site.posts | where: "lang", "fr" %}
+    {% assign french_posts = site.posts | where: "lang", "fr" | where_exp: "post", "post.rubric != 'perspectives'" %}
     {% for post in french_posts limit: 6 %}
       {% include post-card.html post=post excerpt_limit=210 %}
     {% endfor %}
