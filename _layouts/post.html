@@ -19,7 +19,7 @@ layout: default
   {% assign date_format = "%d/%m/%Y" %}
   {% assign label_home = "Accueil" %}
   {% assign label_section = "Veille" %}
-  {% assign section_url = "/fr/" %}
+  {% assign section_url = "/fr/veille/" %}
   {% assign home_url = "/fr/accueil/" %}
   {% assign label_breadcrumb = "Fil d’Ariane" %}
   {% assign label_reading = "min de lecture" %}
@@ -73,6 +73,15 @@ layout: default
   {% assign label_back_top = "Back to top" %}
   {% assign disclaimer = "Views are personal and do not represent any institution." %}
   {% assign author_bio = "Dramane Bako writes about responsible AI, data science and official statistics, with a focus on practical applications for surveys, censuses, administrative data and agricultural statistics." %}
+{% endif %}
+
+{% if page.rubric == "perspectives" %}
+  {% assign label_section = "Perspectives" %}
+  {% if post_lang == "fr" %}
+    {% assign section_url = "/fr/perspectives/" %}
+  {% else %}
+    {% assign section_url = "/perspectives/" %}
+  {% endif %}
 {% endif %}
 
 <article class="post-detail h-entry" itemscope itemtype="https://schema.org/BlogPosting">

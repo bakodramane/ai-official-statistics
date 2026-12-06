@@ -16,7 +16,7 @@ translation_fr: /fr/accueil/
 
 {% if english_posts.first %}
 <section class="section home-latest">
-  <h2 class="eyebrow">Latest issue</h2>
+  <h2 class="eyebrow">Latest article</h2>
   {% include post-card.html post=english_posts.first featured=true excerpt_limit=300 %}
 </section>
 {% endif %}
