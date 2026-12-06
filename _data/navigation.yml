@@ -4,6 +4,9 @@ en:
   - label: Weekly Monitor
     url: /weekly-monitor/
     posts: true
+  - label: Perspectives
+    url: /perspectives/
+    rubric: perspectives
   - label: Knowledge Hub
     url: /knowledge-hub/
     match: [/knowledge-hub/, /topics/, /methods/, /use-cases/, /tools/, /resources/]
@@ -18,6 +21,9 @@ fr:
   - label: Veille
     url: /fr/
     posts: true
+  - label: Perspectives
+    url: /fr/perspectives/
+    rubric: perspectives
   - label: Ressources
     url: /knowledge-hub-fr/
     match: [/knowledge-hub-fr/, /topics-fr/, /methods-fr/, /use-cases-fr/, /tools-fr/, /resources-fr/]
