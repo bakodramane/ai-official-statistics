@@ -1,0 +1,9 @@
+<div class="resource-grid">
+  {% for topic_entry in site.data.census_watch %}
+    {% assign topic = topic_entry[1][page.lang] %}
+    <article class="resource-card">
+      <h2><a href="{{ topic.url | relative_url }}">{{ topic.label }}</a></h2>
+      <p>{{ topic.description }}</p>
+    </article>
+  {% endfor %}
+</div>

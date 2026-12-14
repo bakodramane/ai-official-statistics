@@ -4,9 +4,10 @@ en:
   - label: Weekly Monitor
     url: /weekly-monitor/
     posts: true
-  - label: Agricultural Census & Survey Watch
-    url: /agricultural-census-watch/
-    rubric: agricultural-census-watch
+  - label: Censuses & Surveys Watch
+    url: /censuses-surveys-watch/
+    rubric: censuses-surveys-watch
+    match: [/agricultural-census-watch/, /censuses-surveys-watch/household-population/]
   - label: Perspectives
     url: /perspectives/
     rubric: perspectives
@@ -24,9 +25,10 @@ fr:
   - label: Veille
     url: /fr/veille/
     posts: true
-  - label: Veille sur les recensements et enquêtes agricoles
-    url: /fr/veille-agricole/
-    rubric: agricultural-census-watch
+  - label: Veille sur les recensements et enquêtes
+    url: /fr/veille-recensements-enquetes/
+    rubric: censuses-surveys-watch
+    match: [/fr/veille-agricole/, /fr/veille-recensements-enquetes/menages-population/]
   - label: Perspectives
     url: /fr/perspectives/
     rubric: perspectives

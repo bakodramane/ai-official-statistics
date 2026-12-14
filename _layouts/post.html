@@ -83,11 +83,19 @@ layout: default
   {% endif %}
 {% endif %}
 
+{% if page.rubric == "censuses-surveys-watch" and page.watch_topic %}
+  {% assign watch_topic = site.data.census_watch[page.watch_topic][post_lang] %}
+{% endif %}
+
 <article class="post-detail h-entry" itemscope itemtype="https://schema.org/BlogPosting">
   <nav class="breadcrumb" aria-label="{{ label_breadcrumb }}">
     <a href="{{ home_url | relative_url }}">{{ label_home }}</a>
     <span aria-hidden="true">/</span>
     <a href="{{ section_url | relative_url }}">{{ label_section }}</a>
+    {% if watch_topic %}
+      <span aria-hidden="true">/</span>
+      <a href="{{ watch_topic.url | relative_url }}">{{ watch_topic.label }}</a>
+    {% endif %}
   </nav>
 
   <header class="post-hero">

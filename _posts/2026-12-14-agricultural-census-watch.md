@@ -6,7 +6,8 @@ description: "Northern Ireland combines web collection with livestock registers,
 lang: en
 translation_key: agricultural-census-watch-2026-12-14
 permalink: /2026/12/14/agricultural-census-watch/
-rubric: agricultural-census-watch
+rubric: censuses-surveys-watch
+watch_topic: agriculture
 categories: [Agricultural Statistics, Agricultural Census & Survey Watch]
 tags: [agricultural-census, agricultural-surveys, web-surveys, sampling-frames]
 coverage_period: "7–13 December 2026"
