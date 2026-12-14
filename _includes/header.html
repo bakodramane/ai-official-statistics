@@ -38,7 +38,7 @@
           {% assign current = "true" %}
         {% elsif item.rubric and page.layout == "post" and page.rubric == item.rubric %}
           {% assign current = "true" %}
-        {% elsif item.posts and page.layout == "post" and page.rubric != "perspectives" %}
+        {% elsif item.posts and page.layout == "post" and page.rubric == nil %}
           {% assign current = "true" %}
         {% endif %}
         <a class="page-link" href="{{ item.url | relative_url }}"{% if current %} aria-current="{{ current }}"{% endif %}>{{ item.label }}</a>

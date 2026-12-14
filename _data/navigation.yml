@@ -4,6 +4,9 @@ en:
   - label: Weekly Monitor
     url: /weekly-monitor/
     posts: true
+  - label: Agricultural Census & Survey Watch
+    url: /agricultural-census-watch/
+    rubric: agricultural-census-watch
   - label: Perspectives
     url: /perspectives/
     rubric: perspectives
@@ -21,6 +24,9 @@ fr:
   - label: Veille
     url: /fr/veille/
     posts: true
+  - label: Veille sur les recensements et enquêtes agricoles
+    url: /fr/veille-agricole/
+    rubric: agricultural-census-watch
   - label: Perspectives
     url: /fr/perspectives/
     rubric: perspectives
