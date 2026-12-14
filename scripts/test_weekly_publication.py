@@ -41,7 +41,11 @@ def main() -> int:
         shutil.copytree(ROOT, src, ignore=lambda d, names: [n for n in names if Path(d) == ROOT and n in SKIP])
         for fixture in FIXTURES.glob("*.md"):
             shutil.copy(fixture, src / "_posts" / fixture.name)
-        configs = f"{src / '_config.yml'},{src / '_config.aiforstats.yml'}"
+        # Exercise legacy Atom IDs even after older posts leave the production feed window.
+        feed_config = Path(tmp) / "feed-config.yml"
+        post_file_count = sum(path.is_file() for path in (src / "_posts").rglob("*"))
+        feed_config.write_text(f"feed:\n  posts_limit: {post_file_count}\n", encoding="utf-8")
+        configs = f"{src / '_config.yml'},{src / '_config.aiforstats.yml'},{feed_config}"
         run(["bundle", "exec", "jekyll", "build", "--quiet", "--future", "--source", str(src),
              "--destination", str(dest), "--config", configs])
         inventory = Path(tmp) / "inventory.csv"
