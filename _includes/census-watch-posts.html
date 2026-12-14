@@ -1,0 +1,13 @@
+{% assign watch_posts = site.posts | where: "lang", page.lang | where: "rubric", "censuses-surveys-watch" | where: "watch_topic", include.topic %}
+{% if page.lang == "fr" %}
+  {% assign date_format = "%d/%m/%Y" %}
+{% else %}
+  {% assign date_format = "%B %-d, %Y" %}
+{% endif %}
+<div class="post-list">
+  {% for post in watch_posts %}
+    {% include post-card.html post=post excerpt_limit=210 heading_level="h2" date_format=date_format %}
+  {% else %}
+    <p>{% if page.lang == "fr" %}Les bulletins seront disponibles ici au fur et à mesure de leur publication.{% else %}Briefings will appear here as they are published.{% endif %}</p>
+  {% endfor %}
+</div>

@@ -6,7 +6,8 @@ description: "L’Irlande du Nord combine collecte en ligne et registres d’él
 lang: fr
 translation_key: agricultural-census-watch-2026-12-14
 permalink: /fr/2026/12/14/veille-agricole/
-rubric: agricultural-census-watch
+rubric: censuses-surveys-watch
+watch_topic: agriculture
 categories: [Statistiques agricoles, Veille sur les recensements et enquêtes agricoles]
 tags: [recensement-agricole, enquêtes-agricoles, collecte-en-ligne, bases-de-sondage]
 coverage_period: "7–13 décembre 2026"

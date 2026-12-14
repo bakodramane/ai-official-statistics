@@ -1,0 +1,18 @@
+agriculture:
+  en:
+    label: Agriculture
+    url: /agricultural-census-watch/
+    description: Agricultural censuses, farm surveys and agricultural frames.
+  fr:
+    label: Agriculture
+    url: /fr/veille-agricole/
+    description: Recensements agricoles, enquêtes sur les exploitations et bases de sondage agricoles.
+household-population:
+  en:
+    label: Household/Population
+    url: /censuses-surveys-watch/household-population/
+    description: Population and housing censuses and household surveys.
+  fr:
+    label: Ménages/Population
+    url: /fr/veille-recensements-enquetes/menages-population/
+    description: Recensements de la population et de l’habitation et enquêtes auprès des ménages.
