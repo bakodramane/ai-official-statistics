@@ -27,8 +27,4 @@ The US Department of Agriculture is seeking views on whether to publish the Marc
 
 [USDA announcement](https://usda.azureedge.us/about-usda/news/press-releases/2026/12/14/usda-seeks-public-input-potential-changes-agricultural-report-release-schedules) · [Federal Register notice](https://www.federalregister.gov/documents/2026/12/15/2026-25483/notice-of-request-for-information-rfi-public-input-on-proposed-adjustments-to-the-release-schedules)
 
-## International guidance and census linkage
-
-The sources reviewed yielded no new WCA 2030 or UN guidance, CAWI performance results, or evaluation of agricultural screening or household-to-holding linkage during this period.
-
 **Key takeaways.** Use problems found during listing to train census staff and assign someone to resolve duplicate or missed holdings before each area closes. When revising a release calendar, weigh the value of publishing related estimates together against the cost of making users wait longer, and reserve enough time for validation.

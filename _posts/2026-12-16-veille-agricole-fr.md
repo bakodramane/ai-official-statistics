@@ -27,8 +27,4 @@ Le ministère de l’Agriculture propose de publier ses rapports sur les stocks 
 
 [Communiqué du ministère](https://usda.azureedge.us/about-usda/news/press-releases/2026/12/14/usda-seeks-public-input-potential-changes-agricultural-report-release-schedules) · [Avis au Federal Register](https://www.federalregister.gov/documents/2026/12/15/2026-25483/notice-of-request-for-information-rfi-public-input-on-proposed-adjustments-to-the-release-schedules)
 
-## Recommandations internationales et articulation des recensements
-
-Les sources consultées ne signalent, pour cette période, ni nouvelle recommandation du Programme mondial du recensement de l’agriculture 2030 ou des Nations Unies, ni résultat sur la collecte par questionnaire web, ni évaluation des questions de repérage agricole ou de l’appariement entre ménages et exploitations.
-
 **À retenir.** Intégrer à la formation les difficultés relevées lors du pré-dénombrement et désigner un responsable pour traiter les doublons et les omissions avant la clôture de chaque zone. Avant de revoir le calendrier de diffusion, mettre en balance l’intérêt de publier ensemble des estimations complémentaires et le délai supplémentaire pour les utilisateurs, tout en préservant le temps nécessaire aux contrôles.
