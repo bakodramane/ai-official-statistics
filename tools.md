@@ -10,6 +10,8 @@ translation_fr: /tools-fr/
 
 <p class="page-lede">AI tools, platforms and libraries relevant to surveys, censuses, administrative data and official statistics. This page surfaces tool-oriented monitor updates while keeping detailed tool reviews for future expansion.</p>
 
+<p><a href="{{ '/ai-tools-tracker/' | relative_url }}">AI tools tracker</a> · Explore documented uses in official statistics.</p>
+
 <div class="resource-grid">
   <section class="resource-card" id="survey-tools">
     <h2>Survey and census tools</h2>
