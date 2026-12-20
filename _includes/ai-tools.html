@@ -1,3 +1,4 @@
+<div class="ai-tools-directory">
 {% assign language = page.lang %}
 {% assign tools = site.data.ai_tools | sort: 'added' | reverse %}
 {% assign newest = tools | first %}
@@ -23,3 +24,4 @@
   {% endfor %}
   {% endif %}
 {% endfor %}
+</div>
