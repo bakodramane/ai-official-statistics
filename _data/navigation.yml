@@ -4,6 +4,9 @@ en:
   - label: Weekly Monitor
     url: /weekly-monitor/
     posts: true
+  - label: AI tools tracker
+    url: /ai-tools-tracker/
+    rubric: ai-tools-tracker
   - label: Censuses & Surveys Watch
     url: /censuses-surveys-watch/
     rubric: censuses-surveys-watch
@@ -25,6 +28,9 @@ fr:
   - label: Veille
     url: /fr/veille/
     posts: true
+  - label: Suivi des outils d’IA
+    url: /fr/suivi-outils-ia/
+    rubric: ai-tools-tracker
   - label: Veille sur les recensements et enquêtes
     url: /fr/veille-recensements-enquetes/
     rubric: censuses-surveys-watch

@@ -1,0 +1,281 @@
+[
+  {
+    "id": "air",
+    "stage": "frames",
+    "added": "2026-12-20",
+    "en": {
+      "name": "Automated Imagery Recognition (AIR)",
+      "agency": "Australian Bureau of Statistics · Australia",
+      "description": "A neural network classifies dwellings in aerial photographs for quarterly updates to the address register."
+    },
+    "fr": {
+      "name": "Automated Imagery Recognition (AIR)",
+      "agency": "Bureau australien de statistique · Australie",
+      "description": "Un réseau de neurones classe les logements à partir de photographies aériennes pour la mise à jour trimestrielle du registre des adresses."
+    },
+    "sources": [
+      {
+        "en": "ABS · AI3",
+        "fr": "ABS · AI3",
+        "url": "https://www.abs.gov.au/about/legislation-and-policy/freedom-information/disclosure-log/FOI_26%20September%202026.pdf"
+      }
+    ]
+  },
+  {
+    "id": "abs-response",
+    "stage": "frames",
+    "added": "2026-12-20",
+    "en": {
+      "name": "Census response models",
+      "agency": "ABS · Australia · 2021 Census",
+      "description": "The models predicted which households would respond without follow-up and which dwellings were likely to be occupied. Both predictions helped plan fieldwork."
+    },
+    "fr": {
+      "name": "Modèles de réponse au recensement",
+      "agency": "ABS · Australie · Recensement de 2021",
+      "description": "Les modèles estimaient la probabilité qu’un ménage réponde sans relance et qu’un logement soit occupé. Ces prévisions facilitaient la planification de la collecte."
+    },
+    "sources": [
+      {
+        "en": "ABS · p. 5",
+        "fr": "ABS · p. 5",
+        "url": "https://www.abs.gov.au/about/our-organisation/our-commitments/australian-bureau-statistics-artificial-intelligence-ai-strategy-2026-30/ABS%20AI%20Strategy%202026-30_External%20Version_Oct%202026%20.pdf"
+      }
+    ]
+  },
+  {
+    "id": "claire",
+    "stage": "collection",
+    "added": "2026-12-20",
+    "en": {
+      "name": "Claire",
+      "agency": "ABS · Australia · 2026 Census",
+      "description": "The census chatbot retrieves guidance supplied by the ABS and uses it to answer questions about completing the form."
+    },
+    "fr": {
+      "name": "Claire",
+      "agency": "ABS · Australie · Recensement de 2026",
+      "description": "L’agent conversationnel recherche les consignes de l’ABS pour répondre aux questions des personnes qui remplissent le formulaire de recensement."
+    },
+    "sources": [
+      {
+        "en": "ABS · AI2",
+        "fr": "ABS · AI2",
+        "url": "https://www.abs.gov.au/about/legislation-and-policy/freedom-information/disclosure-log/FOI_26%20September%202026.pdf"
+      },
+      {
+        "en": "ABS · p. 5",
+        "fr": "ABS · p. 5",
+        "url": "https://www.abs.gov.au/about/our-organisation/our-commitments/australian-bureau-statistics-artificial-intelligence-ai-strategy-2026-30/ABS%20AI%20Strategy%202026-30_External%20Version_Oct%202026%20.pdf"
+      }
+    ]
+  },
+  {
+    "id": "fasttext",
+    "stage": "coding",
+    "added": "2026-12-20",
+    "en": {
+      "name": "fastText",
+      "agency": "Statistics Canada · 2021 Census",
+      "description": "Classifiers assigned codes to answers written in respondents’ own words. Depending on the question, they assisted human coders or replaced the manual step."
+    },
+    "fr": {
+      "name": "fastText",
+      "agency": "Statistique Canada · Recensement de 2021",
+      "description": "Les modèles ont attribué des codes aux réponses en texte libre. Selon la question, ils ont assisté les agents de codification ou pris en charge toute l’étape manuelle."
+    },
+    "sources": [
+      {
+        "en": "Statistics Canada",
+        "fr": "Statistique Canada",
+        "url": "https://www150.statcan.gc.ca/n1/en/catalogue/11-522-X202100100010"
+      }
+    ]
+  },
+  {
+    "id": "abs-census",
+    "stage": "coding",
+    "added": "2026-12-20",
+    "en": {
+      "name": "Census autocoders",
+      "agency": "ABS · Australia · 2026 Census",
+      "description": "Twelve models classify written answers on topics including occupation, industry and qualifications. The language models assign categories without generating text."
+    },
+    "fr": {
+      "name": "Codification automatique du recensement",
+      "agency": "ABS · Australie · Recensement de 2026",
+      "description": "Douze modèles classent les réponses en texte libre, notamment sur la profession, la branche d’activité et les diplômes. Les modèles de langue attribuent des catégories sans générer de texte."
+    },
+    "sources": [
+      {
+        "en": "ABS · AI5",
+        "fr": "ABS · AI5",
+        "url": "https://www.abs.gov.au/about/legislation-and-policy/freedom-information/disclosure-log/FOI_26%20September%202026.pdf"
+      }
+    ]
+  },
+  {
+    "id": "osca",
+    "stage": "coding",
+    "added": "2026-12-20",
+    "en": {
+      "name": "Whole of Australian Government Occupation Coding Service",
+      "agency": "ABS · Australia",
+      "description": "Government agencies can convert job descriptions into occupation codes under two standards, OSCA 2024 and ANZSCO 2022. Ambiguous descriptions can yield unexpected codes."
+    },
+    "fr": {
+      "name": "Whole of Australian Government Occupation Coding Service",
+      "agency": "ABS · Australie",
+      "description": "Les administrations peuvent coder les descriptions de postes selon deux nomenclatures, OSCA 2024 et ANZSCO 2022. Une description ambiguë peut conduire à un code erroné."
+    },
+    "sources": [
+      {
+        "en": "ABS · OSCA",
+        "fr": "ABS · OSCA",
+        "url": "https://www.abs.gov.au/about/key-priorities/whole-australian-government-occupation-coding-service"
+      },
+      {
+        "en": "ABS · AI6",
+        "fr": "ABS · AI6",
+        "url": "https://www.abs.gov.au/about/legislation-and-policy/freedom-information/disclosure-log/FOI_26%20September%202026.pdf"
+      }
+    ]
+  },
+  {
+    "id": "soii",
+    "stage": "coding",
+    "added": "2026-12-20",
+    "en": {
+      "name": "SOII autocoder",
+      "agency": "Bureau of Labor Statistics · United States · 2024 survey",
+      "description": "A transformer reads workplace injury and illness reports. It assigns codes automatically when confidence exceeds a threshold. The share coded automatically does not indicate how often the code is correct."
+    },
+    "fr": {
+      "name": "Codification automatique de la SOII",
+      "agency": "Bureau of Labor Statistics · États-Unis · Enquête de 2024",
+      "description": "Un modèle de type Transformer analyse les récits d’accidents du travail et de maladies professionnelles. Il attribue les codes au-delà d’un seuil de confiance. La part codée automatiquement ne mesure pas l’exactitude du codage."
+    },
+    "sources": [
+      {
+        "en": "BLS · SOII",
+        "fr": "BLS · SOII",
+        "url": "https://www.bls.gov/iif/automated-coding.htm"
+      }
+    ]
+  },
+  {
+    "id": "ons-presearch",
+    "stage": "linkage",
+    "added": "2026-12-20",
+    "en": {
+      "name": "Presearch",
+      "agency": "Office for National Statistics · England and Wales · 2021 Census",
+      "description": "For people still unmatched in the Census Coverage Survey, boosted decision trees and probabilistic linkage ranked census records for staff to review."
+    },
+    "fr": {
+      "name": "Presearch",
+      "agency": "Office for National Statistics · Angleterre et pays de Galles · Recensement de 2021",
+      "description": "Pour les personnes de l’enquête de couverture encore sans correspondance, un modèle d’arbres de décision renforcés et un appariement probabiliste ont classé les fiches du recensement à soumettre aux agents."
+    },
+    "sources": [
+      {
+        "en": "ONS · Census 2021",
+        "fr": "ONS · Census 2021",
+        "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/methodologies/linkagemethodsforcensus2021inenglandandwales"
+      }
+    ]
+  },
+  {
+    "id": "ccmed",
+    "stage": "linkage",
+    "added": "2026-12-20",
+    "en": {
+      "name": "Canadian Coroner and Medical Examiner Database",
+      "agency": "Statistics Canada · Canada",
+      "description": "Provinces and territories classify deaths differently. Statistics Canada uses machine learning to organise these records into consistent datasets before analysts examine mortality trends."
+    },
+    "fr": {
+      "name": "Base canadienne de données des coroners et des médecins légistes",
+      "agency": "Statistique Canada · Canada",
+      "description": "Les provinces et territoires classent les décès différemment. Statistique Canada utilise l’apprentissage automatique pour harmoniser ces données avant l’analyse des tendances de la mortalité."
+    },
+    "sources": [
+      {
+        "en": "Statistics Canada",
+        "fr": "Statistique Canada",
+        "url": "https://www.statcan.gc.ca/en/trust/collecting-your-data/artificial-intelligence"
+      }
+    ]
+  },
+  {
+    "id": "zambia",
+    "stage": "maps",
+    "added": "2026-12-20",
+    "en": {
+      "name": "Ecopia building footprints",
+      "agency": "ZamStats and WorldPop · Zambia · 2022 Census, 2024 release",
+      "description": "Building outlines extracted from satellite images helped distribute preliminary census totals across 100-metre grid cells. Each cell contains a population estimate derived from ward totals."
+    },
+    "fr": {
+      "name": "Empreintes de bâtiments d’Ecopia",
+      "agency": "ZamStats et WorldPop · Zambie · Recensement de 2022, publication de 2024",
+      "description": "Les contours de bâtiments extraits d’images satellitaires ont aidé à répartir les effectifs provisoires du recensement de chaque circonscription entre des mailles de 100 mètres de côté. La population par maille est une estimation."
+    },
+    "sources": [
+      {
+        "en": "WorldPop · v2.0",
+        "fr": "WorldPop · v2.0",
+        "url": "https://data.worldpop.org/repo/wopr/ZMB/population/v2.0/ZMB_population_2022_v2_0_README.pdf"
+      },
+      {
+        "en": "Ecopia",
+        "fr": "Ecopia",
+        "url": "https://www.ecopiatech.com/resources/case-study/mapping-sub-saharan-africa-to-enable-life-saving-humanitarian-aid"
+      }
+    ]
+  },
+  {
+    "id": "cdl",
+    "stage": "maps",
+    "added": "2026-12-20",
+    "en": {
+      "name": "Cropland Data Layer",
+      "agency": "USDA National Agricultural Statistics Service · United States · 2025",
+      "description": "A random forest trained on reference plots classifies satellite imagery by crop. The resulting map shows where different crops were grown during the season."
+    },
+    "fr": {
+      "name": "Cropland Data Layer",
+      "agency": "USDA National Agricultural Statistics Service · États-Unis · 2025",
+      "description": "Une forêt aléatoire entraînée sur des parcelles de référence classe les images satellitaires par culture. La carte obtenue montre la répartition des cultures pendant la campagne agricole."
+    },
+    "sources": [
+      {
+        "en": "USDA · CDL 2025",
+        "fr": "USDA · CDL 2025",
+        "url": "https://data.nass.usda.gov/Research_and_Science/Cropland/metadata/metadata_CDL25_FGDC-STD-001-1998.htm"
+      }
+    ]
+  },
+  {
+    "id": "sandra",
+    "stage": "access",
+    "added": "2026-12-20",
+    "en": {
+      "name": "SANDRA",
+      "agency": "Singapore Department of Statistics · Singapore",
+      "description": "Users ask a question in everyday language. Semantic search and a language model retrieve published SingStat tables. Readers can inspect the figures and follow the link to the underlying dataset."
+    },
+    "fr": {
+      "name": "SANDRA",
+      "agency": "Département des statistiques · Singapour",
+      "description": "L’utilisateur pose sa question en langage courant. Un modèle de langue associé à une recherche sémantique retrouve les tableaux publiés dans SingStat. Un lien permet de consulter les données sources."
+    },
+    "sources": [
+      {
+        "en": "SingStat",
+        "fr": "SingStat",
+        "url": "https://www.singstat.gov.sg/data-tools-services/chat-with-sandra/about-sandra"
+      }
+    ]
+  }
+]

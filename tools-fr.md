@@ -8,6 +8,8 @@ translation_en: /tools/
 translation_fr: /tools-fr/
 ---
 <p class="page-lede">Outils, plateformes et bibliothèques d'IA pertinents pour les enquêtes, les recensements, les données administratives et les statistiques officielles.</p>
+<p><a href="{{ '/fr/suivi-outils-ia/' | relative_url }}">Suivi des outils d’IA</a> · Consulter les usages documentés en statistique officielle.</p>
+
 <div class="resource-grid">
   <section class="resource-card" id="survey-tools"><h2>Outils pour les enquêtes</h2><p>Conception des questionnaires, traduction, assistance aux enquêteurs, codification et contrôle des données de collecte.</p><a class="read-more" href="{{ '/topics-fr/#ai-surveys-censuses' | relative_url }}">Thème connexe →</a></section>
   <section class="resource-card" id="administrative-data-tools"><h2>Outils pour les données administratives</h2><p>Classification, rapprochement d'enregistrements, appariement, détection des anomalies et contrôle des métadonnées.</p><a class="read-more" href="{{ '/topics-fr/#administrative-data' | relative_url }}">Thème connexe →</a></section>
