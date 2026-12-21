@@ -277,5 +277,179 @@
         "url": "https://www.singstat.gov.sg/data-tools-services/chat-with-sandra/about-sandra"
       }
     ]
+  },
+  {
+    "id": "ine-chile-census-2024-coding",
+    "stage": "coding",
+    "added": "2026-12-21",
+    "en": {
+      "name": "Neural coding for the 2024 Population and Housing Census",
+      "agency": "National Statistics Institute · Chile · 2024 Census",
+      "description": "INE used a Spanish-language BERT-based neural network with human coding and quality checks to classify free-text occupations and branches of economic activity."
+    },
+    "fr": {
+      "name": "Codification par réseaux de neurones au recensement de la population et des logements de 2024",
+      "agency": "Institut national de statistique · Chili · Recensement de 2024",
+      "description": "L’INE a combiné un réseau de neurones fondé sur BERT et entraîné sur des textes en espagnol avec la codification manuelle et des contrôles de qualité pour classer les réponses libres sur les professions et les branches d’activité."
+    },
+    "sources": [
+      {
+        "en": "INE · census operations report",
+        "fr": "INE · rapport d’exécution du recensement",
+        "url": "https://censo2024.ine.gob.cl/wp-content/uploads/2025/05/MEMORIA-CENSO-2024.pdf#page=101"
+      }
+    ]
+  },
+  {
+    "id": "bps-jatim-aida",
+    "stage": "access",
+    "added": "2026-12-21",
+    "en": {
+      "name": "AIDA in Halo PST",
+      "agency": "Statistics Indonesia, East Java · Indonesia · documented June 2026",
+      "description": "The AI assistant in East Java’s public statistical service answers questions and helps users find statistical data."
+    },
+    "fr": {
+      "name": "AIDA dans Halo PST",
+      "agency": "Bureau central de statistique, Java oriental · Indonésie · usage documenté en juin 2026",
+      "description": "L’assistant d’IA du service statistique public de Java oriental répond aux questions et aide à trouver des données statistiques."
+    },
+    "sources": [
+      {
+        "en": "Statistics Indonesia, Blitar · Halo PST service",
+        "fr": "BPS Blitar · service Halo PST",
+        "url": "https://blitarkab.bps.go.id/id/news/2026/06/24/1398/halo-pst-edisi-24-juni-2026.html"
+      },
+      {
+        "en": "Statistics Indonesia · generative AI in public services",
+        "fr": "BPS · IA générative dans les services publics",
+        "url": "https://www.bps.go.id/id/news/2026/06/30/917/inovasi-ai-bps-raih-pengakuan-nasional-di-digital-innovation-awards-2026.html"
+      }
+    ]
+  },
+  {
+    "id": "bps-sanggau-kawan",
+    "stage": "access",
+    "added": "2026-12-21",
+    "en": {
+      "name": "KAWAN",
+      "agency": "Statistics Indonesia, Sanggau · Indonesia · July 2024 launch",
+      "description": "At launch, the WhatsApp statistical enquiry service used Dialogflow to interpret questions, Gemini for unmatched requests and human referral for unresolved enquiries. Current availability is unconfirmed."
+    },
+    "fr": {
+      "name": "KAWAN",
+      "agency": "Bureau central de statistique, Sanggau · Indonésie · lancement en juillet 2024",
+      "description": "Lors de son lancement, ce service de renseignements statistiques sur WhatsApp interprétait les questions avec Dialogflow, faisait appel à Gemini pour les demandes non reconnues et transmettait les demandes non résolues à un agent. Sa disponibilité actuelle reste à confirmer."
+    },
+    "sources": [
+      {
+        "en": "Statistics Indonesia, Sanggau · launch and methods",
+        "fr": "BPS Sanggau · lancement et fonctionnement",
+        "url": "https://sanggaukab.bps.go.id/id/news/2024/07/23/29/peresmian-chatbot-kawan-bps-sanggau--inovasi-digital-dalam-pelayanan-statistik.html"
+      }
+    ]
+  },
+  {
+    "id": "bps-jateng-latifa",
+    "stage": "access",
+    "added": "2026-12-21",
+    "en": {
+      "name": "LATIFA",
+      "agency": "Statistics Indonesia, Central Java · Indonesia · documented June 2026",
+      "description": "The public chatbot uses generative AI to help users find official data, releases and publications from Statistics Indonesia."
+    },
+    "fr": {
+      "name": "LATIFA",
+      "agency": "Bureau central de statistique, Java central · Indonésie · usage documenté en juin 2026",
+      "description": "Cet agent conversationnel public utilise l’IA générative pour aider à trouver les données, communiqués et publications officiels du Bureau central de statistique."
+    },
+    "sources": [
+      {
+        "en": "Statistics Indonesia · generative AI in public services",
+        "fr": "BPS · IA générative dans les services publics",
+        "url": "https://www.bps.go.id/id/news/2026/06/30/917/inovasi-ai-bps-raih-pengakuan-nasional-di-digital-innovation-awards-2026.html"
+      },
+      {
+        "en": "Central Java · public LATIFA service",
+        "fr": "Java central · service public LATIFA",
+        "url": "https://latifa.jateng.pro/"
+      }
+    ]
+  },
+  {
+    "id": "istat-website-chatbot",
+    "stage": "access",
+    "added": "2026-12-21",
+    "en": {
+      "name": "Istat.it chatbot",
+      "agency": "Italian National Institute of Statistics · Italy · launched July 2025",
+      "description": "The public AI chatbot answers natural-language queries using material published on Istat.it and links to the relevant documents."
+    },
+    "fr": {
+      "name": "Agent conversationnel d’Istat.it",
+      "agency": "Institut national de statistique · Italie · lancement en juillet 2025",
+      "description": "Cet agent conversationnel public traite les questions en langage naturel à partir des contenus publiés sur Istat.it et fournit des liens vers les documents pertinents."
+    },
+    "sources": [
+      {
+        "en": "Istat · public launch",
+        "fr": "Istat · mise en service publique",
+        "url": "https://www.istat.it/notizia/e-online-il-nuovo-chatbot-di-istat-it/"
+      },
+      {
+        "en": "Istat · deployed AI projects",
+        "fr": "Istat · projets d’IA déployés",
+        "url": "https://www.istat.it/listituto/attivita/lintelligenza-artificiale-e-listat/progetti-realizzati-ai/"
+      }
+    ]
+  },
+  {
+    "id": "istat-contact-centre-assistant",
+    "stage": "access",
+    "added": "2026-12-21",
+    "en": {
+      "name": "Istat Contact Centre assistant",
+      "agency": "Italian National Institute of Statistics · Italy · documented November 2025–October 2026",
+      "description": "The language-model assistant directs data users and survey respondents to official guidance and the relevant support service."
+    },
+    "fr": {
+      "name": "Assistant du centre de contact d’Istat",
+      "agency": "Institut national de statistique · Italie · usage documenté de novembre 2025 à octobre 2026",
+      "description": "Cet assistant fondé sur un modèle de langage oriente les utilisateurs de données et les répondants aux enquêtes vers les consignes officielles et le service compétent."
+    },
+    "sources": [
+      {
+        "en": "Istat · deployed AI projects",
+        "fr": "Istat · projets d’IA déployés",
+        "url": "https://www.istat.it/listituto/attivita/lintelligenza-artificiale-e-listat/progetti-realizzati-ai/"
+      },
+      {
+        "en": "Istat · analysis of Contact Centre conversations",
+        "fr": "Istat · analyse des échanges du centre de contact",
+        "url": "https://www.istat.it/storage/16-CNS/Poster-Area_5/14_5-roberta-roncati.pdf"
+      }
+    ]
+  },
+  {
+    "id": "istatdata-ai-assistant",
+    "stage": "access",
+    "added": "2026-12-21",
+    "en": {
+      "name": "IstatData AI assistant",
+      "agency": "Italian National Institute of Statistics · Italy · documented by December 2026",
+      "description": "The assistant integrated into IstatData guides natural-language searches of official datasets and lets users customise tables and charts."
+    },
+    "fr": {
+      "name": "Assistant d’IA d’IstatData",
+      "agency": "Institut national de statistique · Italie · usage documenté en décembre 2026",
+      "description": "Intégré à IstatData, cet assistant guide les recherches en langage naturel dans les jeux de données officiels et permet de personnaliser les tableaux et graphiques."
+    },
+    "sources": [
+      {
+        "en": "Istat · deployed AI projects",
+        "fr": "Istat · projets d’IA déployés",
+        "url": "https://www.istat.it/listituto/attivita/lintelligenza-artificiale-e-listat/progetti-realizzati-ai/"
+      }
+    ]
   }
 ]
