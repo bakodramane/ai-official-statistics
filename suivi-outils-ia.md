@@ -7,7 +7,7 @@ permalink: /fr/suivi-outils-ia/
 translation_en: /ai-tools-tracker/
 translation_fr: /fr/suivi-outils-ia/
 description: "Quels outils d’IA les organismes statistiques utilisent-ils déjà ? Ce premier répertoire présente des applications concrètes, de la préparation de la collecte à la diffusion des résultats."
-stages: [{"id":"frames","en":"Registers and fieldwork","fr":"Registres et préparation de la collecte"},{"id":"collection","en":"Respondent support","fr":"Assistance aux répondants"},{"id":"coding","en":"Automated coding","fr":"Codification automatique"},{"id":"linkage","en":"Linkage and harmonisation","fr":"Appariement et harmonisation"},{"id":"maps","en":"Population and crop mapping","fr":"Cartographie de la population et des cultures"},{"id":"access","en":"Access to statistics","fr":"Accès aux statistiques"}]
+stages: [{"id":"frames","en":"Registers and fieldwork","fr":"Registres et préparation de la collecte"},{"id":"collection","en":"Respondent support","fr":"Assistance aux répondants"},{"id":"coding","en":"Automated coding","fr":"Codification automatique"},{"id":"linkage","en":"Linkage and harmonisation","fr":"Appariement et harmonisation"},{"id":"validation","en":"Data validation","fr":"Validation des données"},{"id":"maps","en":"Population and crop mapping","fr":"Cartographie de la population et des cultures"},{"id":"access","en":"Access to statistics","fr":"Accès aux statistiques"}]
 ---
 
 <p class="page-lede">Quels outils d’IA les organismes statistiques utilisent-ils déjà ? Ce premier répertoire présente des applications concrètes, de la préparation de la collecte à la diffusion des résultats.</p>

@@ -451,5 +451,385 @@
         "url": "https://www.istat.it/listituto/attivita/lintelligenza-artificiale-e-listat/progetti-realizzati-ai/"
       }
     ]
+  },
+  {
+    "id": "eurostat-wih-online-job-advertisements",
+    "stage": "coding",
+    "added": "2026-12-28",
+    "en": {
+      "name": "Web Intelligence Hub online job advertisement classifier",
+      "agency": "Eurostat · European Union · documented in 2026",
+      "description": "Machine learning models and other classification methods label online vacancies. Eurostat uses the classified records for its published statistics under development on demand for ICT specialists."
+    },
+    "fr": {
+      "name": "Classification des offres d’emploi en ligne du Web Intelligence Hub",
+      "agency": "Eurostat · Union européenne · usage documenté en 2026",
+      "description": "Des modèles d’apprentissage automatique et d’autres méthodes de classification codifient les offres d’emploi en ligne. Eurostat utilise les données ainsi codifiées pour publier des statistiques en développement sur la demande de spécialistes des TIC."
+    },
+    "sources": [
+      {
+        "en": "Eurostat · statistical metadata",
+        "fr": "Eurostat · métadonnées statistiques",
+        "url": "https://ec.europa.eu/eurostat/cache/metadata/en/isoc_sk_oja_esmsip2.htm"
+      },
+      {
+        "en": "Eurostat · Web Intelligence Hub",
+        "fr": "Eurostat · Web Intelligence Hub",
+        "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/wdn-20260326-1"
+      }
+    ]
+  },
+  {
+    "id": "ons-classifai",
+    "stage": "coding",
+    "added": "2026-12-28",
+    "en": {
+      "name": "ClassifAI for economic surveys",
+      "agency": "Office for National Statistics · United Kingdom · from 2025",
+      "description": "Large language models code occupations in the Annual Survey of Hours and Earnings and economic activities in the Business Register and Employment Survey. The ONS documented live use in both surveys in 2025."
+    },
+    "fr": {
+      "name": "ClassifAI pour les enquêtes économiques",
+      "agency": "Office for National Statistics · Royaume-Uni · depuis 2025",
+      "description": "Des grands modèles de langage codifient les professions dans l’enquête annuelle sur les horaires et les rémunérations, ainsi que l’activité économique dans l’enquête sur le registre des entreprises et l’emploi. L’ONS a documenté l’usage en production dans les deux enquêtes en 2025."
+    },
+    "sources": [
+      {
+        "en": "ONS · economic statistics progress update",
+        "fr": "ONS · bilan des travaux sur les statistiques économiques",
+        "url": "https://cy.ons.gov.uk/aboutus/ourstrategyandplans/onsimprovementplans/onseconomicstatistics/onsplanforeconomicstatisticsprogressupdatedecember2025"
+      }
+    ]
+  },
+  {
+    "id": "hk-census-2026-autocoding",
+    "stage": "coding",
+    "added": "2026-12-28",
+    "en": {
+      "name": "2026 Population Census autocoder",
+      "agency": "Census and Statistics Department · Hong Kong, China · 2026 Census",
+      "description": "A transformer-based language model assists the coding of free-text responses in the production platform for the 2026 Population Census. The workflow directs higher-risk cases to human coders."
+    },
+    "fr": {
+      "name": "Codification automatique du recensement de la population de 2026",
+      "agency": "Département du recensement et de la statistique · Hong Kong, Chine · Recensement de 2026",
+      "description": "Un modèle de langage à architecture Transformer aide à codifier les réponses libres dans la plateforme de production du recensement de la population de 2026. Les cas à risque élevé sont confiés à des agents de codification."
+    },
+    "sources": [
+      {
+        "en": "C&SD · census autocoding presentation",
+        "fr": "C&SD · présentation de la codification au recensement",
+        "url": "https://www.unescap.org/sites/default/d8files/event-documents/HK_Coding_classification_with_AI_StatsCafe_9Mar2026.pdf"
+      },
+      {
+        "en": "ESCAP · production deployment",
+        "fr": "CESAP · mise en production",
+        "url": "https://www.unescap.org/events/2026/asia-pacific-stats-cafe-series-coding-classification-ai"
+      }
+    ]
+  },
+  {
+    "id": "hk-trade-declaration-validation",
+    "stage": "validation",
+    "added": "2026-12-28",
+    "en": {
+      "name": "Trade declaration validation models",
+      "agency": "Census and Statistics Department · Hong Kong, China · fully implemented by early 2024",
+      "description": "Deep learning models verify commodity codes and flag unusual declared unit values in records used to compile external merchandise trade statistics."
+    },
+    "fr": {
+      "name": "Modèles de validation des déclarations commerciales",
+      "agency": "Département du recensement et de la statistique · Hong Kong, Chine · déploiement complet début 2024",
+      "description": "Des modèles d’apprentissage profond vérifient les codes de produits et signalent les valeurs unitaires déclarées atypiques dans les données utilisées pour établir les statistiques du commerce extérieur de marchandises."
+    },
+    "sources": [
+      {
+        "en": "C&SD · trade processing and implementation",
+        "fr": "C&SD · traitement et mise en production",
+        "url": "https://www.censtatd.gov.hk/en/dsc_2025b.html"
+      },
+      {
+        "en": "C&SD · documentation in Chinese",
+        "fr": "C&SD · documentation en chinois",
+        "url": "https://www.censtatd.gov.hk/tc/dsc_2025b.html"
+      }
+    ]
+  },
+  {
+    "id": "singstat-census-2020-autocoding",
+    "stage": "coding",
+    "added": "2026-12-28",
+    "en": {
+      "name": "2020 Census occupation and industry autocoding",
+      "agency": "Singapore Department of Statistics · Singapore · Census 2020",
+      "description": "Machine learning assigned occupation and industry codes to free-text responses in Census 2020. The agency describes this use as the predecessor of its DICE classification engine."
+    },
+    "fr": {
+      "name": "Codification automatique des professions et des activités au recensement de 2020",
+      "agency": "Département de la statistique · Singapour · Recensement de 2020",
+      "description": "Des modèles d’apprentissage automatique ont codifié les professions et les activités économiques à partir des réponses libres du recensement de 2020. Le département présente cet usage comme le précurseur de son moteur de classification DICE."
+    },
+    "sources": [
+      {
+        "en": "DOS · AI and Generative AI Playbook",
+        "fr": "DOS · guide sur l’IA et l’IA générative",
+        "url": "https://assets.app.optical.gov.sg/singstat/production/published/assets/77c417e8-d82e-49b3-9e31-754fced4a38f.pdf#page=13"
+      },
+      {
+        "en": "DOS authors · Census 2020 and DICE",
+        "fr": "Auteurs du DOS · recensement de 2020 et DICE",
+        "url": "https://knowledge.csc.gov.sg/ethos-issue-27/supercharging-statistics-with-ai/"
+      }
+    ]
+  },
+  {
+    "id": "singstat-hes-2023-receipt-processing",
+    "stage": "coding",
+    "added": "2026-12-28",
+    "en": {
+      "name": "Household Expenditure Survey 2023 receipt processing",
+      "agency": "Singapore Department of Statistics · Singapore · 2023 survey",
+      "description": "AI-enhanced optical character recognition converted scanned receipts and booklets to text. Machine learning helped code expenditure items to the national consumption classification."
+    },
+    "fr": {
+      "name": "Traitement des justificatifs de l’enquête sur les dépenses des ménages de 2023",
+      "agency": "Département de la statistique · Singapour · Enquête de 2023",
+      "description": "La reconnaissance optique de caractères assistée par IA a converti en texte les tickets et carnets numérisés. L’apprentissage automatique a facilité la codification des dépenses selon la nomenclature nationale de la consommation."
+    },
+    "sources": [
+      {
+        "en": "DOS · survey report, data processing",
+        "fr": "DOS · rapport d’enquête, traitement des données",
+        "url": "https://www.singstat.gov.sg/files/a8aac6d0-0250-4804-bfb0-3712695cdf24.pdf#page=97"
+      }
+    ]
+  },
+  {
+    "id": "korea-census-2025-occupation-autocoding",
+    "stage": "coding",
+    "added": "2026-12-28",
+    "en": {
+      "name": "2025 Census occupation autocoding",
+      "agency": "Ministry of Data and Statistics · Republic of Korea · 2025 Census",
+      "description": "The Republic of Korea documented an AI statistical classification system for operations including the census. ESCAP reported that automated occupation coding was in production for the 2025 Population and Housing Census."
+    },
+    "fr": {
+      "name": "Codification automatique des professions au recensement de 2025",
+      "agency": "Ministère des données et de la statistique · République de Corée · Recensement de 2025",
+      "description": "La République de Corée a documenté un système de classification statistique fondé sur l’IA pour des opérations dont le recensement. La CESAP a confirmé la mise en production de la codification automatique des professions pour le Recensement de la population et des logements de 2025."
+    },
+    "sources": [
+      {
+        "en": "Statistics Korea · official statement on the AI classification system",
+        "fr": "Statistics Korea · déclaration officielle sur le système de classification par IA",
+        "url": "https://www.unescap.org/sites/default/d8files/event-documents/Agenda3-Rep_Korea_CST9_11-13Dec2024.pdf#page=1"
+      },
+      {
+        "en": "ESCAP · 2025 census deployment",
+        "fr": "CESAP · mise en production au recensement de 2025",
+        "url": "https://unstats.un.org/capacity-development/events/2026/asia-pacific-workshop/presentations/1_ESCAP_pilots_2_production.pdf#page=14"
+      }
+    ]
+  },
+  {
+    "id": "korea-census-2025-ai-contact-centre",
+    "stage": "collection",
+    "added": "2026-12-28",
+    "en": {
+      "name": "2025 Census AI contact centre",
+      "agency": "Ministry of Data and Statistics · Republic of Korea · October–November 2025",
+      "description": "An AI voicebot and chatbot answered first-line questions from respondents during the 2025 Population and Housing Census. Human agents handled queries that required additional help."
+    },
+    "fr": {
+      "name": "Centre de contact assisté par IA du recensement de 2025",
+      "agency": "Ministère des données et de la statistique · République de Corée · octobre–novembre 2025",
+      "description": "Un agent vocal et un agent conversationnel fondés sur l’IA répondaient aux premières questions des répondants au Recensement de la population et des logements de 2025. Les demandes nécessitant une aide supplémentaire étaient traitées par des conseillers."
+    },
+    "sources": [
+      {
+        "en": "MODS · census contact centre (Korean)",
+        "fr": "MODS · centre de contact du recensement (en coréen)",
+        "url": "https://www.mods.go.kr/board.es?act=view&bid=203&list_no=438847&mid=a10301020200"
+      },
+      {
+        "en": "MODS · retrospective operational evidence (Korean)",
+        "fr": "MODS · retour d’expérience opérationnel (en coréen)",
+        "url": "https://mods.go.kr/boardDownload.es?bid=11887&list_no=444209&seq=1#page=16"
+      }
+    ]
+  },
+  {
+    "id": "kazakhstan-cpi-receipt-classification",
+    "stage": "coding",
+    "added": "2026-12-28",
+    "en": {
+      "name": "Consumer price index receipt classifier",
+      "agency": "Bureau of National Statistics · Kazakhstan · in production from January 2026",
+      "description": "AI classifies product descriptions in fiscal receipts. The bureau uses a subset of the resulting price observations to compile the consumer price index."
+    },
+    "fr": {
+      "name": "Classification des tickets de caisse pour l’indice des prix à la consommation",
+      "agency": "Bureau national de statistique · Kazakhstan · en production depuis janvier 2026",
+      "description": "L’IA classe les libellés de produits figurant sur les tickets de caisse fiscaux. Le bureau utilise une partie des relevés de prix ainsi traités pour établir l’indice des prix à la consommation."
+    },
+    "sources": [
+      {
+        "en": "BNS · CPI production evidence (Russian)",
+        "fr": "BNS · usage en production pour l’IPC (en russe)",
+        "url": "https://stat.gov.kz/ru/news/god-tsifrovizatsii-i-ii-kak-novye-tekhnologii-menyayut-statistiku-kazakhstana/"
+      }
+    ]
+  },
+  {
+    "id": "kazakhstan-ai-stat",
+    "stage": "collection",
+    "added": "2026-12-28",
+    "en": {
+      "name": "AI Stat",
+      "agency": "Bureau of National Statistics · Kazakhstan · public service documented in May and December 2026",
+      "description": "The virtual AI assistant helps respondents find and complete statistical forms and helps users locate official statistics. The bureau listed it as an official contact option in December 2026."
+    },
+    "fr": {
+      "name": "AI Stat",
+      "agency": "Bureau national de statistique · Kazakhstan · service public documenté en mai et décembre 2026",
+      "description": "L’assistant virtuel fondé sur l’IA aide les répondants à trouver et à remplir les formulaires statistiques et oriente le public vers les statistiques officielles. Le bureau l’a indiqué comme canal de contact officiel en décembre 2026."
+    },
+    "sources": [
+      {
+        "en": "BNS · launch after pilot (Russian)",
+        "fr": "BNS · lancement après le pilote (en russe)",
+        "url": "https://stat.gov.kz/ru/news/kazakhstan-zapustil-ai-pomoshchnika-dlya-raboty-so-statistikoy/"
+      },
+      {
+        "en": "BNS · documented public use (Russian)",
+        "fr": "BNS · usage public documenté (en russe)",
+        "url": "https://stat.gov.kz/ru/ads/524680/"
+      }
+    ]
+  },
+  {
+    "id": "kazakhstan-sanaq-myrza",
+    "stage": "collection",
+    "added": "2026-12-28",
+    "en": {
+      "name": "Sanaq Myrza",
+      "agency": "Bureau of National Statistics · Kazakhstan · 2025 Agricultural Census",
+      "description": "The AI assistant answered questions from respondents during the 2025 National Agricultural Census. It was accessible through the census website and Telegram."
+    },
+    "fr": {
+      "name": "Sanaq Myrza",
+      "agency": "Bureau national de statistique · Kazakhstan · Recensement agricole de 2025",
+      "description": "L’assistant fondé sur l’IA répondait aux questions des répondants au Recensement national de l’agriculture de 2025. Il était accessible sur le site du recensement et sur Telegram."
+    },
+    "sources": [
+      {
+        "en": "Kazakhstan · census presentation hosted by FAO",
+        "fr": "Kazakhstan · présentation du recensement diffusée par la FAO",
+        "url": "https://www.fao.org/media/docs/statisticslibraries/wca/chengdu--2025/d1s2-7_kazakhstan-presentation.pdf?Status=Master#page=9"
+      },
+      {
+        "en": "BNS · retrospective evidence (Kazakh)",
+        "fr": "BNS · bilan de l’usage (en kazakh)",
+        "url": "https://stat.gov.kz/news/aza-stan-statistikaly-derekterdi-ashy-ty-y-boyynsha-lemni-zdik-ondy-yna-endi/"
+      }
+    ]
+  },
+  {
+    "id": "stats-nz-migration-status-model",
+    "stage": "coding",
+    "added": "2026-12-28",
+    "en": {
+      "name": "Provisional international migration classifier",
+      "agency": "Stats NZ · New Zealand · in use since 2019",
+      "description": "A machine learning model trained on historical border crossings classifies travellers with uncertain migrant status for provisional international migration estimates."
+    },
+    "fr": {
+      "name": "Classification pour les estimations provisoires de la migration internationale",
+      "agency": "Stats NZ · Nouvelle-Zélande · en usage depuis 2019",
+      "description": "Un modèle d’apprentissage automatique entraîné sur l’historique des passages aux frontières classe les voyageurs dont le statut migratoire reste incertain, pour établir les estimations provisoires de la migration internationale."
+    },
+    "sources": [
+      {
+        "en": "Stats NZ · methods for provisional estimates",
+        "fr": "Stats NZ · méthode d’estimation provisoire",
+        "url": "https://datainfoplus.stats.govt.nz/item/nz.govt.stats/5e88544a-a7ab-423d-8928-33ae5d346d7a/4"
+      },
+      {
+        "en": "Stats NZ · AI transparency register",
+        "fr": "Stats NZ · registre de transparence sur l’IA",
+        "url": "https://www.stats.govt.nz/assets/Uploads/Corporate/AI-transparency-register/Stats-NZ-Artificial-Intelligence-AI-transparency-register.xlsx"
+      }
+    ]
+  },
+  {
+    "id": "stats-nz-usual-residence-address",
+    "stage": "linkage",
+    "added": "2026-12-28",
+    "en": {
+      "name": "Usual residence address model",
+      "agency": "Stats NZ · New Zealand · 2023 Census and Population measures 2025",
+      "description": "A machine learning model combines address histories from administrative sources to estimate usual residence. Stats NZ documented it for the 2023 Census and reported retraining XGBoost on census data for its Population measures 2025 outputs."
+    },
+    "fr": {
+      "name": "Modèle d’estimation de l’adresse de résidence habituelle",
+      "agency": "Stats NZ · Nouvelle-Zélande · Recensement de 2023 et estimations de population 2025",
+      "description": "Un modèle d’apprentissage automatique exploite l’historique des adresses issues de sources administratives pour estimer la résidence habituelle. Stats NZ a documenté son usage au recensement de 2023 et le réentraînement de XGBoost sur les données du recensement pour les estimations de population 2025."
+    },
+    "sources": [
+      {
+        "en": "Stats NZ · 2023 census methodology",
+        "fr": "Stats NZ · méthodologie du recensement de 2023",
+        "url": "https://www.stats.govt.nz/assets/Methods/Predicting-usual-residence-address-from-admin-data-in-the-2023-Census/Predicting-usual-residence-address-from-admin-data-in-the-2023-census.pdf#page=8"
+      },
+      {
+        "en": "Stats NZ · Population measures 2025 methodology",
+        "fr": "Stats NZ · méthodologie des estimations de population 2025",
+        "url": "https://www.stats.govt.nz/assets/Methods/Methodology-for-admin-data-based-statistics-Population-measures-2025/methodology-for-admin-data-based-statistics-population-measures-2025.pdf#page=27"
+      }
+    ]
+  },
+  {
+    "id": "stats-nz-consumer-price-product-matching",
+    "stage": "linkage",
+    "added": "2026-12-28",
+    "en": {
+      "name": "Product grouping and matching for consumer prices",
+      "agency": "Stats NZ · New Zealand · in use since September 2026",
+      "description": "Machine learning groups products and matches them across data sources even when identifiers or pack sizes change. Staff review the results used in consumer price statistics."
+    },
+    "fr": {
+      "name": "Regroupement et appariement des produits pour les prix à la consommation",
+      "agency": "Stats NZ · Nouvelle-Zélande · en usage depuis septembre 2026",
+      "description": "L’apprentissage automatique regroupe les produits et les apparie entre sources, même lorsque les identifiants ou les tailles de conditionnement changent. Les agents vérifient les résultats utilisés pour les statistiques des prix à la consommation."
+    },
+    "sources": [
+      {
+        "en": "Stats NZ · AI transparency register",
+        "fr": "Stats NZ · registre de transparence sur l’IA",
+        "url": "https://www.stats.govt.nz/assets/Uploads/Corporate/AI-transparency-register/Stats-NZ-Artificial-Intelligence-AI-transparency-register.xlsx"
+      }
+    ]
+  },
+  {
+    "id": "us-census-acs-llm-autocoder",
+    "stage": "coding",
+    "added": "2026-12-28",
+    "en": {
+      "name": "American Community Survey industry and occupation autocoder",
+      "agency": "US Census Bureau · United States · monthly production documented in 2026",
+      "description": "A fine-tuned language model assigns industry and occupation codes from official code lists to free-text responses. Cases below the acceptance thresholds are sent to clerical coders."
+    },
+    "fr": {
+      "name": "Codification automatique des activités et des professions dans l’American Community Survey",
+      "agency": "Bureau du recensement des États-Unis · États-Unis · production mensuelle documentée en 2026",
+      "description": "Un modèle de langage ajusté sur des données de l’enquête attribue aux réponses libres des codes d’activité et de profession issus des nomenclatures officielles. Les cas sous les seuils d’acceptation sont transmis à des agents de codification."
+    },
+    "sources": [
+      {
+        "en": "US Census Bureau · monthly use and quality monitoring",
+        "fr": "Bureau du recensement des États-Unis · usage mensuel et suivi de la qualité",
+        "url": "https://www2.census.gov/library/working-papers/2026/demo/sehsd-wp2026-23.pdf#page=15"
+      }
+    ]
   }
 ]
