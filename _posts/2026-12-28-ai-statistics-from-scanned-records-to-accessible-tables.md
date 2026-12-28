@@ -3,7 +3,7 @@ layout: post
 title: "AI for official statistics: from scanned records to accessible tables"
 date: 2026-12-28
 author: Dramane Bako
-description: "Five developments on multilingual document processing, batch validation, model migration and accessible dissemination, plus fifteen documented uses for the AI tools tracker."
+description: "Five developments on reading scanned records, checking AI tools and publishing accessible tables, plus fifteen documented uses for the AI tools tracker."
 lang: en
 translation_key: weekly-ai-update-2026-12-28
 permalink: /2026/12/28/ai-statistics-from-scanned-records-to-accessible-tables/
@@ -15,69 +15,66 @@ last_updated: 2026-12-28
 toc: true
 ---
 
-## Executive summary
+## This week in brief
 
-A multilingual model release and a new PDF accessibility benchmark address different problems at either end of the statistical production chain: reading source records accurately and making published tables usable. Databricks made its asynchronous AI functions API generally available, Anthropic’s model upgrade exposed changes that can break existing code, and Lyzr added options for repeating evaluations of AI assistants. The common test for a statistical office is whether a figure can still be traced to its source, checked against the applicable rules and read correctly by its intended audience.
+A blurred receipt, a missing result in a batch of records or a table that a screen reader reads in the wrong order can all create problems for a statistical office. This week’s developments offer ways to tackle each of these issues. They also show where familiar quality checks still matter. Can you trace a value back to the original page? Would changing the AI model affect your estimates? Can readers make sense of the published table?
 
 ## At a glance
 
-| Development | Lifecycle stage | Maturity | Practical test |
+| Development | Where it fits | What is available | What to check |
 |---|---|---|---|
-| Villanova2 technical report, 21 December [1] | Collect, integrate and process | Emerging. Open models and an author-run benchmark | Check extraction by language, form layout and field |
-| Databricks asynchronous AI functions API, 22 December [2] | Process and validate | Stable vendor API. In-platform AI Function tasks remain in beta | Reconcile every output row with the input manifest |
-| Claude 5.6 API releases, 21–22 December [3] | Build, process and govern | Released models. Resumable Messages is in beta | Test schema failures, resumptions and data retention |
-| Lyzr Agent Studio 2.2, 22 December [4] | Evaluate and disseminate | Released vendor functionality | Test answers against official table cells and metadata |
-| PDF accessibility benchmark, 22 December [5] | Disseminate | Emerging. Preprint | Check table headers, reading order and footnotes with a screen reader |
+| Villanova2 technical report, 21 December [1] | Reading scanned forms and receipts | Open models, tested by the authors | Which fields are read correctly for each language and form layout? |
+| Databricks batch processing update, 22 December [2] | Processing and checking records | The programming interface is generally available. Built-in document and classification tasks are still in testing | Does every result match an original record? |
+| Claude 5.6 releases, 21–22 December [3] | Updating tools used in production | Two models released. The option to resume interrupted responses is still in testing | What happens when a response fails a check or is interrupted? How long are data kept? |
+| Lyzr Agent Studio 2.2, 22 December [4] | Testing assistants that answer questions about statistics | The provider added ways to repeat and compare tests | Do answers match the published figures, periods and units? |
+| PDF accessibility study, 22 December [5] | Publishing usable tables | Early research shared as a preprint | Does a screen reader link each figure to the right headings and notes? |
 
-Here, “stable” refers to a provider’s general-availability status. Preview features can change, and emerging evidence comes from research or benchmarks that need local replication.
+Availability describes what the provider has released. Try the tool on examples from your own statistical work before relying on it in production.
 
 ## Collection and integration
 
-**1. Test multilingual extraction on the documents you actually receive.** Simonazzi and colleagues released the Villanova2 report on 21 December. It describes open models for English, French, German, Italian and Spanish, including vision-language variants tested on the authors’ document-understanding benchmark. For a household expenditure survey or a project integrating scanned administrative returns, compare extraction with the existing optical character recognition workflow on an approved set of pages. Score dates, decimal separators, table headers and codes separately. Keep the document and page reference for each extracted value and route unreadable fields to an editor. The published benchmark does not establish accuracy on handwritten returns, bilingual forms or other languages. [1]
+**1. See how well AI reads the forms you receive.** A model that can read both images and text may help turn scanned forms or receipts into data. On 21 December, Simonazzi and colleagues released the Villanova2 report on open models covering English, French, German, Italian and Spanish. If your office is testing one of these tools, try a small, approved sample of the documents you handle, such as receipts from a household expenditure survey. Compare results with your current text-recognition process. Check dates, decimal separators, table headings and codes separately. Keep the page reference and send unclear entries to a reviewer. Handwritten forms, bilingual forms and other languages need their own tests. [1]
 
 ## Processing, editing and validation
 
-**2. Reconcile batch results before they enter the production dataset.** Databricks moved its asynchronous API for AI functions to general availability on 22 December with support for `ai_decide`. Its in-platform tasks for document parsing, extraction and classification remain in beta. On an approved administrative extract, use a small batch to test how suggested classifications or validation flags return to the source records. Preserve input identifiers and compare counts, rejects and duplicate identifiers after a retry. Apply deterministic range and consistency rules first. Review the effect of any proposed correction on survey-weighted totals by domain. [2]
+**2. Check that every result matches an input record.** On 22 December, Databricks made its AI batch processing interface generally available. A batch lets you submit a group of records and collect the results later. Built-in tools for reading documents, extracting fields and assigning codes are still in testing. If you try batch processing on approved administrative records, keep the original identifiers so you can match suggested codes and flagged values to the right records. After a retry, look for missing, rejected or duplicate results. Run your usual range and consistency checks first. Then see whether the suggested corrections change weighted totals for any group you report on. [2]
 
-**3. Rehearse model upgrades and interruptions.** Anthropic released Claude Opus 5.6 and Sonnet 5.6 on 21 December. Its release notes document migration differences, including a new failure reason for some structured responses or strict tool calls. Resumable Messages, introduced in beta on 22 December, uses a resumption token to continue certain stopped responses. Statistical teams using coding assistants to maintain production scripts can replay a frozen test suite across old and new model versions, check that schema failures reach the review queue and verify that resuming a request cannot apply an edit twice. The direct Claude API release notes specify 30-day retention for Opus 5.6 unless the organisation is eligible for zero data retention. Verify the terms for the actual deployment route before using protected material. [3]
+**3. Run the same tests before and after a model update.** Anthropic released Claude Opus 5.6 and Sonnet 5.6 on 21 December. The new versions can report some failures differently when software expects a response in a set format. From 22 December, a trial feature also lets software resume certain interrupted responses. If your team uses a coding assistant to maintain statistical programs, run the same tests on both model versions. Check that failures reach the right reviewer and that resuming a request cannot apply the same edit twice. The release notes for the direct Claude programming interface say Opus 5.6 data are kept for 30 days unless the organisation qualifies for zero data retention. Check the rules that apply to your setup before using confidential material. [3]
 
 ## Evaluation, reporting and dissemination
 
-**4. Score a statistical assistant against official figures and metadata.** Lyzr’s 22 December Agent Studio update allows teams to reuse evaluation datasets and compare scores across runs. Its changelog documents several ways to build cases, including hand-written cases and CSV or JSONL uploads. A dissemination team can build its evaluation set from published tables, with expected table identifiers, figures, reference periods, geographies and units. Include prompts that request suppressed cells or breakdowns that the office does not publish. Use exact comparisons for numbers and identifiers, with review by a statistician for explanations and appropriate refusals. [4]
+**4. Check an assistant’s answers against a table you already publish.** Lyzr’s 22 December update lets teams reuse a set of test questions and compare results across runs. You can enter questions by hand or import them from a file, such as a CSV. Start with one published table. Ask a few questions about it and write down the expected figure, table identifier, period, geographic area and unit. Also ask for figures your office withholds for confidentiality or breakdowns it does not publish. You can compare figures and identifiers automatically. Ask a statistician to review the explanations and check that the assistant handles restricted requests appropriately. [4]
 
-**5. Check statistical PDF tables with people and assistive technology.** In a 22 December preprint, Benjamin C. Liu compared a geometry-based PDF tagging tool with existing parsers and vision-language models. The benchmark covered text, reading order, headings, lists and tables. In the external set of 50 real documents, the proposed method trailed the leading parsers, mainly because of table errors. For a census or survey bulletin, test a multi-level header, a continuation page and the association between figures and footnotes in a screen reader. Publish an accessible HTML table or data download alongside the PDF. [5]
+**5. Listen to a published table with a screen reader.** In a preprint released on 22 December, Benjamin C. Liu compared a tool that uses the position of text on a PDF page to identify headings, lists and tables with other document-reading tools. The comparison covered reading order as well as how the tools handled each element. On a set of 50 real documents, the proposed method performed less well than the leading tools, mainly because it made errors in tables. Try a census or survey bulletin with multi-level headings, a table that continues onto another page and footnotes that qualify individual figures. Check how a screen reader reads each of them. An accessible web table or downloadable data file alongside the PDF gives readers another way to use the figures. [5]
 
 ## New in the AI tools tracker
 
-The tracker records fifteen newly verified uses. This week’s notice for Kazakhstan’s AI Stat confirms that an existing service is an official contact route. The service launched in May.
+We’ve added fifteen documented examples of how statistical offices use AI in their work. A notice in Kazakhstan this week also confirmed that AI Stat, which launched in May, is an official way to contact the bureau.
 
 - **European Union and United Kingdom.** Eurostat’s [Web Intelligence Hub online job advertisement classifier]({{ '/ai-tools-tracker/' | relative_url }}#eurostat-wih-online-job-advertisements) supports published statistics under development on demand for ICT specialists. The ONS documented [ClassifAI]({{ '/ai-tools-tracker/' | relative_url }}#ons-classifai) in production for occupation and industry coding in two economic surveys in 2025. [6–7]
 - **Hong Kong, China.** The Census and Statistics Department deployed its [2026 census autocoder]({{ '/ai-tools-tracker/' | relative_url }}#hk-census-2026-autocoding) with human review for higher-risk cases. Its [trade declaration validation models]({{ '/ai-tools-tracker/' | relative_url }}#hk-trade-declaration-validation), fully implemented by early 2024, verify commodity codes and flag unusual declared unit values. [8–9]
 - **Singapore.** The Department of Statistics used [machine learning to code occupations and industries in Census 2020]({{ '/ai-tools-tracker/' | relative_url }}#singstat-census-2020-autocoding). It used [AI-enhanced receipt processing and machine learning for expenditure coding in its 2023 household survey]({{ '/ai-tools-tracker/' | relative_url }}#singstat-hes-2023-receipt-processing). [10–11]
-- **Republic of Korea.** The 2025 Population and Housing Census used [automated occupation coding]({{ '/ai-tools-tracker/' | relative_url }}#korea-census-2025-occupation-autocoding) in production and an [AI-assisted contact centre]({{ '/ai-tools-tracker/' | relative_url }}#korea-census-2025-ai-contact-centre) to answer first-line questions. [12–13]
-
+- **Republic of Korea.** The 2025 Population and Housing Census used [automated occupation coding]({{ '/ai-tools-tracker/' | relative_url }}#korea-census-2025-occupation-autocoding) in production and an [AI-assisted contact centre]({{ '/ai-tools-tracker/' | relative_url }}#korea-census-2025-ai-contact-centre) to answer respondents’ initial questions. [12–13]
 - **Kazakhstan.** The bureau uses [AI to classify fiscal receipts for the consumer price index]({{ '/ai-tools-tracker/' | relative_url }}#kazakhstan-cpi-receipt-classification). A 24 December notice directs users to the existing [AI Stat assistant]({{ '/ai-tools-tracker/' | relative_url }}#kazakhstan-ai-stat). [Sanaq Myrza]({{ '/ai-tools-tracker/' | relative_url }}#kazakhstan-sanaq-myrza) supported respondents during the 2025 Agricultural Census. [14–16]
 - **New Zealand.** Stats NZ uses [machine learning to estimate provisional international migration]({{ '/ai-tools-tracker/' | relative_url }}#stats-nz-migration-status-model), [to match and group products for consumer price statistics]({{ '/ai-tools-tracker/' | relative_url }}#stats-nz-consumer-price-product-matching) and [to estimate usual residence from administrative addresses]({{ '/ai-tools-tracker/' | relative_url }}#stats-nz-usual-residence-address). This last model was used for the 2023 Census and retrained for Population measures 2025. [17–18]
-- **United States.** The Census Bureau’s [American Community Survey autocoder]({{ '/ai-tools-tracker/' | relative_url }}#us-census-acs-llm-autocoder) assigns industry and occupation codes and routes cases below the acceptance thresholds to clerical coders. The working paper documents routine monthly operations. [19]
+- **United States.** The Census Bureau’s [American Community Survey autocoder]({{ '/ai-tools-tracker/' | relative_url }}#us-census-acs-llm-autocoder) assigns industry and occupation codes and sends cases where the suggested code falls below the acceptance threshold to staff for review. The working paper describes how the system is used each month. [19]
 
-## Implementation and governance cautions
+## Protecting data and checking quality
 
-- Use public or synthetic records for initial tests. For confidential inputs, approve the processing location, retention, access, deletion and logging arrangements by deployment route. Keep raw confidential fields out of shared evaluation logs.
-- Preserve the original value or missing status, the proposed replacement, its source and the decision made by the reviewer. Refer unreadable values for review. Where imputation is required, apply the approved statistical procedure and retain the imputation flag.
-- Measure extraction and coding errors by language, code frequency and reporting domain. Before promoting a model, verify its effect on weighted estimates and rare categories. Keep a reproducible baseline and a way to roll back.
-- Keep publication and disclosure decisions under the statistical office’s control. Test that assistants respect suppression and access constraints even when several tables could be combined.
+- Start with public or simulated records. Before using confidential records, agree where the tool will process them, who can access them, how long they will be kept, when they will be deleted and what the system will log. Keep confidential values out of shared test logs.
+- Keep the original value or missing-data status alongside the suggested value, its source and the reviewer’s decision. Send unclear values for review. Where imputation is needed, use the office’s approved method and flag the imputed values.
+- Measure reading and coding errors by language, code frequency and reporting group. Before using a new model in production, compare weighted estimates and results for rare categories. Keep a reproducible record of how the previous method performed and a way to return to it.
+- Keep publication and confidentiality decisions with the statistical office. Check that an assistant respects access limits and does not reveal suppressed figures, including when a user combines answers from several tables.
 
-## Implications for statistical offices
+## Recommendations for statistical offices
 
-Put verification effort where errors can propagate into published figures. Source-page references let editors resolve an ambiguous value. Stable record identifiers let processing teams reconcile batches. Table identifiers, units and footnotes let readers audit a published answer. These controls can be shared across teams even when they use different tools.
+If your office wants to try one of these ideas, start with a task your team already knows how to check. The right starting point depends on where errors or delays occur in your work.
 
-## Next actions
-
-1. Assemble a labelled set of multilingual forms or receipts, including poor scans, and set acceptance criteria for critical fields.
-2. Run a batch with a deliberate interruption and reconcile the outputs against the original input identifiers.
-3. Replay one coding or validation pipeline after a model version change and quantify any changes to weighted totals.
-4. Create a test set from one official table, covering metadata, revisions and suppression.
-5. Check one PDF bulletin with a screen reader and publish a usable table or data download alongside it.
+1. **For teams working with scanned records**, compare a small sample of forms or receipts with values checked by staff. Include several languages and some poor-quality scans. Agree beforehand how accurate the tool needs to be on the fields that matter most.
+2. **For data-processing teams**, interrupt a small test batch, then restart it. Use the original record identifiers to see whether any results are missing or duplicated.
+3. **For teams maintaining coding or validation tools**, run the same records through the old and new model versions. Compare weighted totals and investigate any changes before switching.
+4. **For teams testing an AI assistant**, start with one official table. Ask questions that check whether the assistant uses the right units, picks up revised figures and respects confidentiality rules.
+5. **For publication teams**, listen to one PDF bulletin with a screen reader. Check whether each figure is read with the right heading and note, then provide an accessible web table or data download alongside the bulletin.
 
 ## Sources
 
