@@ -47,6 +47,13 @@ ROOT = Path(__file__).resolve().parent.parent
 BASELINE = ROOT / "docs" / "migration" / "baseline"
 LEGACY_ORIGIN = "https://bakodramane.github.io/ai-official-statistics"
 TARGET_ORIGIN = "https://aiforstats.org"
+# Pages meant to stay out of search engines: the 404 page and the newsletter
+# steps that Brevo redirects subscribers to.
+NOINDEX_PATHS = {
+    "/404.html",
+    "/subscribe/check-inbox/", "/subscribe/confirmed/",
+    "/fr/abonnement/verification/", "/fr/abonnement/confirme/",
+}
 ATOM = "{http://www.w3.org/2005/Atom}"
 XML_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
 LANGS = {"en", "fr"}
@@ -320,7 +327,7 @@ class Checker:
             failures.append("robots.txt disallows the whole site (preview build?)")
         if f"Sitemap: {self.url('/sitemap.xml')}" not in text:
             failures.append(f"robots.txt does not name {self.url('/sitemap.xml')}")
-        noindexed = [p for p, pg in self.pages.items() if "noindex" in pg.robots and p != "/404.html"]
+        noindexed = [p for p, pg in self.pages.items() if "noindex" in pg.robots and p not in NOINDEX_PATHS]
         if noindexed:
             failures.append(f"{len(noindexed)} pages carry robots noindex, e.g. {noindexed[0]}")
         self.record("robots", failures)
@@ -352,7 +359,7 @@ class Checker:
             if not file.is_file() or file.suffix not in {".html", ".xml", ".txt", ".css", ".js", ".json"}:
                 continue
             text = file.read_text(encoding="utf-8", errors="replace")
-            if file.name == "feed.xml":
+            if file.name in ("feed.xml", "feed-en.xml", "feed-fr.xml"):
                 text = re.sub(r"<id>[^<]*</id>", "<id/>", text)
             for needle in needles:
                 if needle in text:
