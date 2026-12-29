@@ -34,6 +34,8 @@ translation_fr: /fr/accueil/
   </div>
 </section>
 
+{% include email-signup.html %}
+
 <section class="section">
   <div class="section__heading section__heading--inline">
     <h2>Ressources</h2>

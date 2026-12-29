@@ -23,6 +23,10 @@ social:
 # origin, so they follow url/baseurl and need no change during a domain move.
 logo: "/assets/img/social-preview.png"
 image: "/assets/img/social-preview.png"
+# Email sign-up form (_includes/email-signup.html) on the homepages and articles.
+# Set to the Buttondown username to show it; leave empty to hide it everywhere.
+newsletter:
+  buttondown_username: ""
 markdown: kramdown
 # Domain migration (see docs/migration/). Feed entries published on or before
 # `legacy_ids_until` keep the Atom <id> they had under the legacy origin, so feed
