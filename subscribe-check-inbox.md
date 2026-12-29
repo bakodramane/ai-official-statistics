@@ -9,7 +9,7 @@ translation_fr: /fr/abonnement/verification/
 sitemap: false
 noindex: true
 ---
-<p class="page-lede">We have sent you an email. Click the link in it to confirm your subscription.</p>
+<p class="page-lede">Thank you for subscribing. Please check your email and click the link in it to confirm your subscription.</p>
 
 You will receive the newsletter only after you confirm. If the email has not arrived within a few minutes, check your spam folder, or sign up again in case the address was mistyped.
 
