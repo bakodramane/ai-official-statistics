@@ -26,8 +26,10 @@ image: "/assets/img/social-preview.png"
 # Email sign-up form (_includes/email-signup.html) on the homepages and articles.
 # Values are the form "action" addresses from Brevo's simple HTML embed code
 # (https://....sibforms.com/serve/...), one form and contact list per language.
-# A language whose value is empty shows no form.
+# A language whose value is empty shows no form. contact_email is published on
+# the privacy pages (/privacy/, /fr/confidentialite/); without it no form shows.
 newsletter:
+  contact_email: ""
   brevo_form_en: ""
   brevo_form_fr: ""
 markdown: kramdown

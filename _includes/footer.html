@@ -30,6 +30,7 @@
       <p class="footer-subheading">{% if page.lang == 'fr' %}Auteur{% else %}Author{% endif %}</p>
       <a href="{% if page.lang == 'fr' %}{{ '/about-fr/' | relative_url }}{% else %}{{ '/about/' | relative_url }}{% endif %}">{% if page.lang == 'fr' %}À propos du blog{% else %}About this blog{% endif %}</a>
       <a href="{% if page.lang == 'fr' %}https://bakodramane.github.io/fr/accueil/{% else %}https://bakodramane.github.io/{% endif %}">{% if page.lang == 'fr' %}Site professionnel{% else %}Professional portfolio{% endif %} ↗</a>
+      <a href="{% if page.lang == 'fr' %}{{ '/fr/confidentialite/' | relative_url }}{% else %}{{ '/privacy/' | relative_url }}{% endif %}">{% if page.lang == 'fr' %}Confidentialité{% else %}Privacy{% endif %}</a>
       <a href="https://www.linkedin.com/in/bakodramane/">LinkedIn ↗</a>
       <a href="https://github.com/bakodramane">GitHub ↗</a>
     </div>

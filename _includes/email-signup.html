@@ -1,7 +1,8 @@
 {%- comment -%}
   Email sign-up (Brevo, plain HTML form, no JavaScript). Each language posts to
   its own Brevo form, set under newsletter in _config.yml; a language without a
-  form address renders nothing. email_address_check is Brevo's spam trap and
+  form address, or a missing contact_email (needed by the privacy notice),
+  renders nothing. email_address_check is Brevo's spam trap and
   must stay empty.
 {%- endcomment -%}
 {%- if page.lang == "fr" -%}
@@ -12,6 +13,8 @@
   {%- assign signup_label = "Adresse électronique" -%}
   {%- assign signup_button = "S’abonner" -%}
   {%- assign signup_note = "Votre adresse est traitée par Brevo et sert uniquement à l’envoi de cette lettre. Désabonnement possible à tout moment." -%}
+  {%- assign signup_privacy = "Politique de confidentialité" -%}
+  {%- assign signup_privacy_url = "/fr/confidentialite/" -%}
 {%- else -%}
   {%- assign signup_lang = "en" -%}
   {%- assign signup_action = site.newsletter.brevo_form_en -%}
@@ -20,8 +23,11 @@
   {%- assign signup_label = "Email address" -%}
   {%- assign signup_button = "Subscribe" -%}
   {%- assign signup_note = "Your address is handled by Brevo and used only to send this newsletter. Unsubscribe at any time." -%}
+  {%- assign signup_privacy = "Privacy notice" -%}
+  {%- assign signup_privacy_url = "/privacy/" -%}
 {%- endif -%}
-{%- if signup_action and signup_action != "" -%}
+{%- assign signup_contact = site.newsletter.contact_email -%}
+{%- if signup_action and signup_action != "" and signup_contact and signup_contact != "" -%}
 <section class="email-signup" aria-labelledby="email-signup-title">
   <h2 id="email-signup-title">{{ signup_title }}</h2>
   <p>{{ signup_text }}</p>
@@ -34,6 +40,6 @@
       <button class="button button--primary" type="submit">{{ signup_button }}</button>
     </div>
   </form>
-  <p class="email-signup__note" id="email-signup-note">{{ signup_note }}</p>
+  <p class="email-signup__note" id="email-signup-note">{{ signup_note }} <a href="{{ signup_privacy_url | relative_url }}">{{ signup_privacy }}</a></p>
 </section>
 {%- endif -%}
