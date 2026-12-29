@@ -87,6 +87,21 @@ def main() -> int:
         if not legacy:
             failures.append("older feed entries should keep their legacy IDs")
 
+        # The per-language feeds drive the email newsletters: one language each,
+        # with the same entry IDs as the main feed.
+        for path, lang in ((EN_PATH, "en"), (FR_PATH, "fr")):
+            root = ET.parse(dest / f"feed-{lang}.xml").getroot()
+            found = {e.find(f"{ATOM}link").get("href"): e for e in root.findall(f"{ATOM}entry")}
+            if root.find(f"{ATOM}link[@rel='self']").get("href") != f"{ORIGIN}/feed-{lang}.xml":
+                failures.append(f"feed-{lang}.xml has the wrong self link")
+            if ORIGIN + path not in found:
+                failures.append(f"feed-{lang}.xml lacks the {lang} fixture")
+            for link, entry in found.items():
+                if entry.get("{http://www.w3.org/XML/1998/namespace}lang") != lang:
+                    failures.append(f"feed-{lang}.xml contains another language: {link}")
+                if link not in entries or entry.findtext(f"{ATOM}id") != entries[link].findtext(f"{ATOM}id"):
+                    failures.append(f"feed-{lang}.xml entry ID differs from feed.xml: {link}")
+
         sitemap = (dest / "sitemap.xml").read_text(encoding="utf-8")
         for path in (EN_PATH, FR_PATH):
             if f"<loc>{ORIGIN}{path}</loc>" not in sitemap:

@@ -1,34 +1,36 @@
 {%- comment -%}
-  Email sign-up (Buttondown, plain HTML form, no JavaScript). Renders nothing
-  until site.newsletter.buttondown_username is set in _config.yml. Subscribers
-  are tagged "en" or "fr" so each language can be mailed separately.
+  Email sign-up (Brevo, plain HTML form, no JavaScript). Each language posts to
+  its own Brevo form, set under newsletter in _config.yml; a language without a
+  form address renders nothing. email_address_check is Brevo's spam trap and
+  must stay empty.
 {%- endcomment -%}
-{%- assign newsletter_user = site.newsletter.buttondown_username -%}
-{%- if newsletter_user and newsletter_user != "" -%}
 {%- if page.lang == "fr" -%}
   {%- assign signup_lang = "fr" -%}
+  {%- assign signup_action = site.newsletter.brevo_form_fr -%}
   {%- assign signup_title = "Recevoir les articles par courriel" -%}
   {%- assign signup_text = "Les nouveaux articles en français, directement dans votre boîte de réception." -%}
   {%- assign signup_label = "Adresse électronique" -%}
   {%- assign signup_button = "S’abonner" -%}
-  {%- assign signup_note = "Votre adresse est traitée par Buttondown et sert uniquement à l’envoi de cette lettre. Désabonnement possible à tout moment." -%}
+  {%- assign signup_note = "Votre adresse est traitée par Brevo et sert uniquement à l’envoi de cette lettre. Désabonnement possible à tout moment." -%}
 {%- else -%}
   {%- assign signup_lang = "en" -%}
+  {%- assign signup_action = site.newsletter.brevo_form_en -%}
   {%- assign signup_title = "Get new articles by email" -%}
   {%- assign signup_text = "New articles in English, delivered to your inbox." -%}
   {%- assign signup_label = "Email address" -%}
   {%- assign signup_button = "Subscribe" -%}
-  {%- assign signup_note = "Your address is handled by Buttondown and used only to send this newsletter. Unsubscribe at any time." -%}
+  {%- assign signup_note = "Your address is handled by Brevo and used only to send this newsletter. Unsubscribe at any time." -%}
 {%- endif -%}
+{%- if signup_action and signup_action != "" -%}
 <section class="email-signup" aria-labelledby="email-signup-title">
   <h2 id="email-signup-title">{{ signup_title }}</h2>
   <p>{{ signup_text }}</p>
-  <form class="email-signup__form" action="https://buttondown.com/api/emails/embed-subscribe/{{ newsletter_user | url_encode }}" method="post">
+  <form class="email-signup__form" action="{{ signup_action | escape }}" method="post">
     <label for="email-signup-email">{{ signup_label }}</label>
     <div class="email-signup__row">
-      <input type="email" name="email" id="email-signup-email" autocomplete="email" aria-describedby="email-signup-note" required>
-      <input type="hidden" name="tag" value="{{ signup_lang }}">
-      <input type="hidden" name="embed" value="1">
+      <input type="email" name="EMAIL" id="email-signup-email" autocomplete="email" aria-describedby="email-signup-note" required>
+      <input type="hidden" name="locale" value="{{ signup_lang }}">
+      <input type="hidden" name="email_address_check" value="">
       <button class="button button--primary" type="submit">{{ signup_button }}</button>
     </div>
   </form>
