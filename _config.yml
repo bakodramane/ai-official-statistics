@@ -29,9 +29,9 @@ image: "/assets/img/social-preview.png"
 # A language whose value is empty shows no form. contact_email is published on
 # the privacy pages (/privacy/, /fr/confidentialite/); without it no form shows.
 newsletter:
-  contact_email: ""
-  brevo_form_en: ""
-  brevo_form_fr: ""
+  contact_email: "aiforstats@gmail.com"
+  brevo_form_en: "https://e3e34174.sibforms.com/serve/MUIFAFb9evGsplPkYT_Umo6vItF2iT8bmYPViiHVvnnvNNIwYQVq5k8-CPrXestqQHngIqpKQrdPXORKlTk9hsfKSGNUFIceHaDCTQnJdXn7hNe_DxJQd_mYTkYYsG02Ly1kZrpyAxGdPr8zCdQkeBK9N0K-EPuIjNSvbf8ePL7uZv1VtLTpXqWoGHIimfujPMABpvu5_povUkdgZg=="
+  brevo_form_fr: "https://e3e34174.sibforms.com/serve/MUIFADxGcaAW4nmpEjcjYt8ltI8_jyeC1D674-o2YtgYFgFGPgx0vjqd547uG_L7we0wrcw7N2umlNloyQS5Ix86SMjo1FAT3JRs1_uvNvXHbY2D7U1vtWb34ycdXMZUjJlA-w2Vr7ExKw4NXzA10jympKCbuSA_2evh_j9hbM84Lq7PX8HdFupZWGINnvAPHEU7_IZAAssrSBv3Ng=="
 markdown: kramdown
 # Domain migration (see docs/migration/). Feed entries published on or before
 # `legacy_ids_until` keep the Atom <id> they had under the legacy origin, so feed
