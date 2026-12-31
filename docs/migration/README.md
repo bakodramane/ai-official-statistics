@@ -13,5 +13,4 @@
 | [ROLLBACK.md](ROLLBACK.md) | Tested rollback procedure |
 | [POST_LAUNCH_MONITORING.md](POST_LAUNCH_MONITORING.md) | Checks for launch day, 72 hours, one week, one month |
 | [ANNOUNCEMENTS.md](ANNOUNCEMENTS.md) | Bilingual notice and LinkedIn drafts for review |
-| [AIFORSTATS_DOMAIN_MIGRATION_MASTER_PROMPT.md](AIFORSTATS_DOMAIN_MIGRATION_MASTER_PROMPT.md) | The brief this work follows |
 | [baseline/](baseline/) | Raw evidence: live crawls, feed IDs, sitemap, DNS, Jekyll inventory |
