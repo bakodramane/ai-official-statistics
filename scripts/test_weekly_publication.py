@@ -87,20 +87,20 @@ def main() -> int:
         if not legacy:
             failures.append("older feed entries should keep their legacy IDs")
 
-        # The per-language feeds drive the email newsletters: one language each,
-        # with the same entry IDs as the main feed.
+        # The per-language feeds drive the Brevo newsletters, which need RSS 2.0:
+        # one language each, every item with the fields the email template uses.
         for path, lang in ((EN_PATH, "en"), (FR_PATH, "fr")):
-            root = ET.parse(dest / f"feed-{lang}.xml").getroot()
-            found = {e.find(f"{ATOM}link").get("href"): e for e in root.findall(f"{ATOM}entry")}
-            if root.find(f"{ATOM}link[@rel='self']").get("href") != f"{ORIGIN}/feed-{lang}.xml":
-                failures.append(f"feed-{lang}.xml has the wrong self link")
-            if ORIGIN + path not in found:
-                failures.append(f"feed-{lang}.xml lacks the {lang} fixture")
-            for link, entry in found.items():
-                if entry.get("{http://www.w3.org/XML/1998/namespace}lang") != lang:
-                    failures.append(f"feed-{lang}.xml contains another language: {link}")
-                if link not in entries or entry.findtext(f"{ATOM}id") != entries[link].findtext(f"{ATOM}id"):
-                    failures.append(f"feed-{lang}.xml entry ID differs from feed.xml: {link}")
+            rss = ET.parse(dest / f"feed-{lang}.xml").getroot()
+            items = rss.findall("channel/item")
+            if rss.tag != "rss" or rss.get("version") != "2.0" or rss.findtext("channel/language") != lang:
+                failures.append(f"feed-{lang}.xml is not an RSS 2.0 feed in {lang}")
+            expected = {link for link, entry in entries.items()
+                        if entry.get("{http://www.w3.org/XML/1998/namespace}lang") == lang}
+            if ORIGIN + path not in expected or {item.findtext("link") for item in items} != expected:
+                failures.append(f"feed-{lang}.xml does not list exactly the {lang} posts of feed.xml")
+            for item in items:
+                if not all(item.findtext(tag) for tag in ("title", "link", "description", "pubDate", "guid")):
+                    failures.append(f"feed-{lang}.xml item lacks a field: {item.findtext('link')}")
 
         sitemap = (dest / "sitemap.xml").read_text(encoding="utf-8")
         for path in (EN_PATH, FR_PATH):

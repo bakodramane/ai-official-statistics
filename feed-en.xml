@@ -3,4 +3,4 @@ layout: null
 sitemap: false
 permalink: /feed-en.xml
 ---
-{% include atom-feed.xml lang="en" title="AI for Official Statistics" description="New articles in English on responsible AI for surveys, censuses, administrative data and official statistics." %}
+{% include newsletter-feed.xml lang="en" home="/" title="AI for Official Statistics" description="New articles in English on responsible AI for surveys, censuses, administrative data and official statistics." %}
