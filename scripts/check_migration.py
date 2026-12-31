@@ -359,7 +359,7 @@ class Checker:
             if not file.is_file() or file.suffix not in {".html", ".xml", ".txt", ".css", ".js", ".json"}:
                 continue
             text = file.read_text(encoding="utf-8", errors="replace")
-            if file.name in ("feed.xml", "feed-en.xml", "feed-fr.xml"):
+            if file.name == "feed.xml":
                 text = re.sub(r"<id>[^<]*</id>", "<id/>", text)
             for needle in needles:
                 if needle in text:

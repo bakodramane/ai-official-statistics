@@ -1,0 +1,27 @@
+{%- comment -%}
+  RSS 2.0 feed for one language, read by Brevo's RSS campaigns (see
+  /feed-en.xml and /feed-fr.xml). Brevo finds no fields in Atom, so these
+  differ in format from /feed.xml. Items carry the summary only: the email
+  links to the article. Parameters: lang, home, title, description.
+{%- endcomment -%}
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0">
+  <channel>
+    <title>{{ include.title | xml_escape }}</title>
+    <link>{{ include.home | absolute_url | xml_escape }}</link>
+    <description>{{ include.description | xml_escape }}</description>
+    <language>{{ include.lang }}</language>
+    <lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
+    {%- assign posts = site.posts | where_exp: "post", "post.draft != true" | where: "lang", include.lang | sort: "date" | reverse -%}
+    {%- assign posts_limit = site.feed.posts_limit | default: 10 -%}
+    {%- for post in posts limit: posts_limit %}
+    <item>
+      <title>{{ post.title | strip_html | normalize_whitespace | xml_escape }}</title>
+      <link>{{ post.url | absolute_url | xml_escape }}</link>
+      <description>{{ post.description | default: post.excerpt | strip_html | normalize_whitespace | xml_escape }}</description>
+      <pubDate>{{ post.date | date_to_rfc822 }}</pubDate>
+      <guid isPermaLink="true">{{ post.url | absolute_url | xml_escape }}</guid>
+    </item>
+    {%- endfor %}
+  </channel>
+</rss>

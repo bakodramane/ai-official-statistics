@@ -3,4 +3,4 @@ layout: null
 sitemap: false
 permalink: /feed-fr.xml
 ---
-{% include atom-feed.xml lang="fr" home="/fr/accueil/" title="L’IA pour la statistique officielle" description="Nouveaux articles en français sur l’IA responsable pour les enquêtes, les recensements, les données administratives et la statistique officielle." %}
+{% include newsletter-feed.xml lang="fr" home="/fr/accueil/" title="L’IA pour la statistique officielle" description="Nouveaux articles en français sur l’IA responsable pour les enquêtes, les recensements, les données administratives et la statistique officielle." %}
