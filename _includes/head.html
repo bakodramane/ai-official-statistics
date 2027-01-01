@@ -1,3 +1,11 @@
+{%- comment -%}
+  Social preview card: social-preview[-<rubric>][-fr].png. Articles without a
+  rubric belong to the Weekly Monitor. Pages with their own image keep it.
+{%- endcomment -%}
+{%- assign card_default = "/assets/img/social-preview.png" -%}
+{%- assign card_section = page.rubric -%}
+{%- if page.layout == "post" and page.rubric == nil -%}{%- assign card_section = "weekly-monitor" -%}{%- endif -%}
+{%- capture card -%}/assets/img/social-preview{% if card_section %}-{{ card_section }}{% endif %}{% if page.lang == "fr" %}-fr{% endif %}.png{%- endcapture -%}
 <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -8,7 +16,11 @@
   {%- elsif page.noindex %}
   <meta name="robots" content="noindex">
   {%- endif %}
-  {%- seo -%}
+  {% capture seo_tags %}{% seo %}{% endcapture %}
+  {{- seo_tags | replace: card_default, card }}
+  <link rel="icon" href="{{ "/favicon.ico" | relative_url }}" sizes="32x32">
+  <link rel="icon" href="{{ "/assets/img/favicon.svg" | relative_url }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ "/assets/img/apple-touch-icon.png" | relative_url }}">
   <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}">
   {%- feed_meta -%}
   {%- if jekyll.environment == 'production' and site.google_analytics -%}

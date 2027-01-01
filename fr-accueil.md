@@ -12,7 +12,7 @@ translation_fr: /fr/accueil/
 <section class="hero">
   <h1>L'IA pour la statistique officielle</h1>
   <p class="hero__lede">Veille indépendante et bilingue sur les outils, les méthodes et la gouvernance de l’IA pour les enquêtes, les recensements et les données administratives.</p>
-  <p class="hero__positioning"><a href="{{ '/feed.xml' | relative_url }}">Flux RSS</a></p>
+  <p class="hero__positioning">{% include email-link.html here=true %} <a href="{{ '/feed.xml' | relative_url }}">Flux RSS</a></p>
 </section>
 
 {% if french_posts.first %}
@@ -21,6 +21,8 @@ translation_fr: /fr/accueil/
   {% include post-card.html post=french_posts.first featured=true excerpt_limit=300 %}
 </section>
 {% endif %}
+
+{% include ai-tools-preview.html %}
 
 <section class="section">
   <div class="section__heading section__heading--inline">

@@ -4,6 +4,7 @@ title: "IA et statistique : Perspectives"
 permalink: /fr/perspectives/
 description: "Réflexions sur les évolutions de l’intelligence artificielle, leurs implications sociétales et l’avenir de la statistique officielle."
 lang: fr
+rubric: perspectives
 translation_en: /perspectives/
 translation_fr: /fr/perspectives/
 ---

@@ -4,20 +4,14 @@ title: Weekly Monitor
 permalink: /weekly-monitor/
 description: "Weekly monitor updates on AI tools, methods and governance for official statistics."
 lang: en
+rubric: weekly-monitor
 translation_en: /weekly-monitor/
 translation_fr: /fr/veille/
 ---
 
 <p class="page-lede">The Weekly Monitor tracks new AI tools, methods, reports and governance developments relevant to surveys, censuses, administrative data and official statistics.</p>
 
-<section class="callout callout--compact">
-  <div>
-    <p class="eyebrow">Follow</p>
-    <h2>Subscribe to new updates</h2>
-    <p>Use the RSS feed to follow each weekly monitor entry as it is published.</p>
-  </div>
-  <a class="button button--primary" href="{{ '/feed.xml' | relative_url }}">Subscribe via RSS</a>
-</section>
+{% include email-signup.html %}
 
 <section class="section">
   <div class="section__heading section__heading--inline">

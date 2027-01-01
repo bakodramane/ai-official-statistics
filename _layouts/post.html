@@ -76,7 +76,13 @@ layout: default
 {% endif %}
 
 {% if page.rubric %}
-  {% assign section_nav_item = site.data.navigation[post_lang] | where: "rubric", page.rubric | first %}
+  {% assign section_nav_item = nil %}
+  {% for nav_item in site.data.navigation[post_lang] %}
+    {% if nav_item.rubric == page.rubric %}{% assign section_nav_item = nav_item %}{% endif %}
+    {% for nav_child in nav_item.children %}
+      {% if nav_child.rubric == page.rubric %}{% assign section_nav_item = nav_child %}{% endif %}
+    {% endfor %}
+  {% endfor %}
   {% if section_nav_item %}
     {% assign label_section = section_nav_item.label %}
     {% assign section_url = section_nav_item.url %}

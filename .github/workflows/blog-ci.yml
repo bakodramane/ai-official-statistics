@@ -83,6 +83,12 @@ jobs:
           test ! -e _site/README.md
           test ! -e _site/docs
           test ! -e _site/tests
+      - name: Every page has a social preview card that exists
+        run: |
+          missing="$(grep -rL 'property="og:image"' _site --include=index.html || true)"
+          test -z "$missing" || { echo "No og:image: $missing"; exit 1; }
+          grep -rhoE 'og:image" content="[^"]+' _site --include=*.html | grep -oE '/assets/img/.*' | sort -u |
+            while read -r card; do test -f "_site$card" || { echo "Missing $card"; exit 1; }; done
 
   tests:
     name: Checker unit tests and weekly publication rehearsal
