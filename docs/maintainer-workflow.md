@@ -6,13 +6,13 @@ The existing weekly bilingual AI update automation prepares English/French post 
 
 ## Logo, icons and social preview cards
 
-`assets/img/logo-mark.svg` is the logo mark; `assets/img/favicon.svg` is its simplified version for browser tabs. Each page gets a 1200×630 preview card chosen from its `rubric` and `lang` (`assets/img/social-preview[-<rubric>][-fr].png`); articles without a `rubric` use the Weekly Monitor card. Nothing is needed for a new article. A new rubric needs an English and a French card: add them to `scripts/build_brand_assets.js` and run it as its header explains. CI fails if a card is missing. To give one page its own image, set `image` in its front matter.
+`assets/img/logo-mark.svg` is the detailed logo mark, for large sizes; `assets/img/favicon.svg` is the simplified symbol, for the header and icons. Each page gets a 1200×630 preview card chosen from its `rubric` and `lang` (`assets/img/social-preview[-<rubric>][-fr].png`); articles without a `rubric` use the Weekly Monitor card. Nothing is needed for a new article. A new rubric needs an English and a French card: add them to `scripts/build_brand_assets.js` and run it as its header explains. CI fails if a card is missing. To give one page its own image, set `image` in its front matter.
 
 LinkedIn caches previews: use its [Post Inspector](https://www.linkedin.com/post-inspector/) to refresh a page shared before a card changed.
 
 ## Email newsletter
 
-The sign-up form (`_includes/email-signup.html`) feeds one Brevo list per language. Brevo builds the emails from `/feed-en.xml` and `/feed-fr.xml`, and the sending frequency is set in Brevo, not here.
+The sign-up form (`_includes/email-signup.html`) feeds one Brevo list per language. Brevo builds the emails from `/feed-en.xml` and `/feed-fr.xml`, and the sending frequency is set in Brevo (weekly). The form, confirmation and privacy pages promise a weekly email: update them if that changes.
 
 ## Hosting
 

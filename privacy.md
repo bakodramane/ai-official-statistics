@@ -6,7 +6,7 @@ permalink: /privacy/
 lang: en
 translation_en: /privacy/
 translation_fr: /fr/confidentialite/
-last_updated: 2026-12-29
+last_updated: 2027-01-01
 ---
 <p class="page-lede">This notice explains what personal data this blog uses, why, and the choices you have.</p>
 
@@ -17,7 +17,7 @@ Dramane Bako, based in Italy, runs this personal blog and is the data controller
 ## If you subscribe to the newsletter
 
 - **Data used:** your email address, the language you chose, and a record of your sign-up and confirmation.
-- **Purpose:** to send you new articles by email. Your address is not sold or used for anything else.
+- **Purpose:** to send you a weekly email with new articles. Your address is not sold or used for anything else.
 - **Legal basis:** your consent (Article 6(1)(a) of the GDPR). You give it by submitting the form and clicking the link in the confirmation email. No newsletter is sent until you confirm.
 - **Your choice:** subscribing is optional, and you can read the whole blog without it.
 - **Statistics:** opens and clicks are counted anonymously, without being linked to you.

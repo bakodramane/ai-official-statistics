@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 /*
- * Regenerate the raster brand assets: favicon.ico from assets/img/favicon.svg
- * (the mark simplified to five bars, legible at 16px), and the touch icon,
- * publisher logo and 1200×630 social preview cards from logo-mark.svg. Run it by hand
+ * Regenerate the raster brand assets: favicon.ico
+ * and the touch icon from assets/img/favicon.svg (the simplified symbol, also
+ * used in the header), the publisher logo and the 1200×630 social preview
+ * cards from logo-mark.svg (the detailed mark). Run it by hand
  * after changing the mark or the card wording, then commit the results;
  * neither CI nor GitHub Pages runs it. Needs Playwright with Chromium, and
- * Montserrat (SIL Open Font License) from npm:
+ * Inter (SIL Open Font License) from npm:
  *
- *   mkdir /tmp/fonts && (cd /tmp/fonts && npm pack @fontsource/montserrat && tar xzf *.tgz)
+ *   mkdir /tmp/fonts && (cd /tmp/fonts && npm pack @fontsource/inter && tar xzf *.tgz)
  *   node scripts/build_brand_assets.js /tmp/fonts/package/files
  *
  * _includes/head.html picks a card from the page's rubric and language:
@@ -19,7 +20,7 @@ const { chromium } = require("playwright");
 
 const fontDir = process.argv[2];
 if (!fontDir) {
-  console.error("usage: node scripts/build_brand_assets.js <directory of Montserrat .woff2 files>");
+  console.error("usage: node scripts/build_brand_assets.js <directory of Inter .woff2 files>");
   process.exit(2);
 }
 
@@ -27,13 +28,13 @@ const root = path.resolve(__dirname, "..");
 const img = (name) => path.join(root, "assets/img", name);
 const mark = fs.readFileSync(img("logo-mark.svg"), "utf8");
 // The mark without its square padding, for layouts that set their own spacing.
-const tightMark = mark.replace(/viewBox="[^"]*"/, 'viewBox="48 17 285 209"');
+const tightMark = mark.replace(/viewBox="[^"]*"/, 'viewBox="322 318 1332 1273"');
 
 const favicon = fs.readFileSync(img("favicon.svg"), "utf8");
 
 const fontFaces = [600, 700].flatMap((weight) => [["latin-ext", "U+0100-02FF"], ["latin", "U+0000-00FF, U+0152-0153, U+2010-2027"]].map(([subset, range]) => {
-  const data = fs.readFileSync(path.join(fontDir, `montserrat-${subset}-${weight}-normal.woff2`)).toString("base64");
-  return `@font-face{font-family:Montserrat;font-weight:${weight};unicode-range:${range};src:url(data:font/woff2;base64,${data}) format("woff2")}`;
+  const data = fs.readFileSync(path.join(fontDir, `inter-${subset}-${weight}-normal.woff2`)).toString("base64");
+  return `@font-face{font-family:Inter;font-weight:${weight};unicode-range:${range};src:url(data:font/woff2;base64,${data}) format("woff2")}`;
 })).join("\n");
 
 const cards = [
@@ -50,16 +51,16 @@ const cards = [
 ];
 
 const escape = (text) => text.replace(/&/g, "&amp;");
-const cardHtml = (title, text) => `<style>${fontFaces}
+const cardHtml = (title, text, french) => `<style>${fontFaces}
 *{box-sizing:border-box;margin:0}
-body{width:1200px;height:630px;background:#faf9f9;color:#0d2847;font-family:Montserrat;display:grid;grid-template-columns:600px 1fr;gap:50px;align-items:center;padding:0 64px 12px 72px;border-bottom:12px solid #149284}
+body{width:1200px;height:630px;background:#faf9f9;color:#0f2a4a;font-family:Inter;display:grid;grid-template-columns:600px 1fr;gap:50px;align-items:center;padding:0 64px 12px 72px;border-bottom:12px solid #0d9488}
 .brand{font-weight:700;font-size:25px;letter-spacing:.02em;margin-bottom:40px}
 .brand b,.site{color:#0f7d71}
 h1{font-weight:700;font-size:${title.length > 50 ? 42 : title.length > 30 ? 52 : 64}px;line-height:1.14;letter-spacing:-.015em}
 p{font-weight:600;font-size:28px;line-height:1.4;margin-top:24px;color:#3c5069}
 .site{font-weight:700;font-size:25px;margin-top:44px}
 svg{width:100%;display:block}</style>
-<div><div class="brand"><b>AI</b> FOR OFFICIAL STATISTICS</div><h1>${escape(title)}</h1><p>${escape(text)}</p><div class="site">aiforstats.org</div></div>
+<div><div class="brand">${french ? "<b>IA</b> POUR LA STATISTIQUE OFFICIELLE" : "<b>AI</b> FOR OFFICIAL STATISTICS"}</div><h1>${escape(title)}</h1><p>${escape(text)}</p><div class="site">aiforstats.org</div></div>
 <div>${tightMark}</div>`;
 
 /* PNG-in-ICO container (supported by every browser that still asks for .ico). */
@@ -97,10 +98,10 @@ function ico(images) {
   const icons = [];
   for (const size of [16, 32, 48]) icons.push({ size, png: await square(size, favicon) });
   fs.writeFileSync(path.join(root, "favicon.ico"), ico(icons));
-  fs.writeFileSync(img("apple-touch-icon.png"), await square(180, tightMark, { background: "#ffffff", pad: 10 }));
+  fs.writeFileSync(img("apple-touch-icon.png"), await square(180, favicon, { background: "#ffffff", pad: 4 }));
   fs.writeFileSync(img("logo.png"), await square(512, tightMark, { background: "#ffffff", pad: 8 }));
   for (const [name, title, text] of cards) {
-    fs.writeFileSync(img(`${name}.png`), await shoot(cardHtml(title, text), 1200, 630));
+    fs.writeFileSync(img(`${name}.png`), await shoot(cardHtml(title, text, name.endsWith("-fr")), 1200, 630));
   }
   await browser.close();
 })();

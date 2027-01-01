@@ -6,7 +6,7 @@ permalink: /fr/confidentialite/
 lang: fr
 translation_en: /privacy/
 translation_fr: /fr/confidentialite/
-last_updated: 2026-12-29
+last_updated: 2027-01-01
 ---
 <p class="page-lede">Cette page explique quelles données personnelles ce blog utilise, pourquoi, et quels sont vos choix.</p>
 
@@ -17,7 +17,7 @@ Dramane Bako, établi en Italie, gère ce blog personnel et est responsable du t
 ## Si vous vous abonnez à la lettre d’information
 
 - **Données utilisées :** votre adresse électronique, la langue choisie et la trace de votre inscription et de sa confirmation.
-- **Finalité :** vous envoyer les nouveaux articles par courriel. Votre adresse n’est ni vendue ni utilisée à d’autres fins.
+- **Finalité :** vous envoyer chaque semaine les nouveaux articles par courriel. Votre adresse n’est ni vendue ni utilisée à d’autres fins.
 - **Base juridique :** votre consentement (article 6, paragraphe 1, point a), du RGPD). Vous le donnez en envoyant le formulaire, puis en cliquant sur le lien du courriel de confirmation. Aucune lettre n’est envoyée avant cette confirmation.
 - **Votre choix :** l’abonnement est facultatif, et tout le blog se lit sans abonnement.
 - **Statistiques :** les ouvertures et les clics sont comptés de manière anonyme, sans lien avec vous.

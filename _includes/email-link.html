@@ -4,11 +4,11 @@
 {%- endcomment -%}
 {%- assign signup_form = site.newsletter.brevo_form_en -%}
 {%- assign signup_page = "/weekly-monitor/" -%}
-{%- assign signup_link = "Email newsletter" -%}
+{%- assign signup_link = "Weekly email digest" -%}
 {%- if page.lang == "fr" -%}
   {%- assign signup_form = site.newsletter.brevo_form_fr -%}
   {%- assign signup_page = "/fr/veille/" -%}
-  {%- assign signup_link = "Lettre par courriel" -%}
+  {%- assign signup_link = "Synthèse par courriel" -%}
 {%- endif -%}
 {%- if signup_form and signup_form != "" and site.newsletter.contact_email and site.newsletter.contact_email != "" -%}
 <a href="{% unless include.here %}{{ signup_page | relative_url }}{% endunless %}#email-signup-title">{{ signup_link }}</a>
