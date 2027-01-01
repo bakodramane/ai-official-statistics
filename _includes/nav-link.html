@@ -1,0 +1,13 @@
+{%- comment -%} "link", not "item": an enclosing for-loop variable would win over an assign. {%- endcomment -%}
+{%- assign link = include.item -%}
+{%- assign current = nil -%}
+{%- if page.url == link.url -%}
+  {%- assign current = "page" -%}
+{%- elsif link.match contains page.url -%}
+  {%- assign current = "true" -%}
+{%- elsif link.rubric and page.layout == "post" and page.rubric == link.rubric -%}
+  {%- assign current = "true" -%}
+{%- elsif link.posts and page.layout == "post" and page.rubric == nil -%}
+  {%- assign current = "true" -%}
+{%- endif -%}
+<a class="page-link" href="{{ link.url | relative_url }}"{% if current %} aria-current="{{ current }}"{% endif %}>{{ link.label }}</a>

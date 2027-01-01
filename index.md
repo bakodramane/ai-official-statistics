@@ -11,7 +11,7 @@ translation_fr: /fr/accueil/
 <section class="hero">
   <h1>AI for Official Statistics</h1>
   <p class="hero__lede">Independent, bilingual analysis of AI tools, methods and governance for surveys, censuses and administrative data.</p>
-  <p class="hero__positioning"><a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></p>
+  <p class="hero__positioning">{% include email-link.html here=true %} <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></p>
 </section>
 
 {% if english_posts.first %}
@@ -20,6 +20,8 @@ translation_fr: /fr/accueil/
   {% include post-card.html post=english_posts.first featured=true excerpt_limit=300 %}
 </section>
 {% endif %}
+
+{% include ai-tools-preview.html %}
 
 <section class="section">
   <div class="section__heading section__heading--inline">

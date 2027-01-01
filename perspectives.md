@@ -4,6 +4,7 @@ title: "AI & Statistics: Perspectives"
 permalink: /perspectives/
 description: "Critical reflections on emerging AI developments, their societal implications and the future of official statistics."
 lang: en
+rubric: perspectives
 translation_en: /perspectives/
 translation_fr: /fr/perspectives/
 ---

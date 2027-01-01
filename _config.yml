@@ -10,19 +10,15 @@ author:
   name: "Dramane Bako"
   email:
   url: "https://bakodramane.github.io/"
-twitter:
-  username:
-  card: summary_large_image
 social:
   name: "Dramane Bako"
   links:
     - "https://bakodramane.github.io/"
     - "https://www.linkedin.com/in/bakodramane/"
     - "https://github.com/bakodramane"
-# Relative paths: jekyll-seo-tag turns them into absolute URLs on the configured
-# origin, so they follow url/baseurl and need no change during a domain move.
-logo: "/assets/img/social-preview.png"
-image: "/assets/img/social-preview.png"
+# Relative path: jekyll-seo-tag turns it into an absolute URL on the configured
+# origin, so it follows url/baseurl. Brand images: scripts/build_brand_assets.js.
+logo: "/assets/img/logo.png"
 # Email sign-up form (_includes/email-signup.html) on the homepages and articles.
 # Values are the form "action" addresses from Brevo's simple HTML embed code
 # (https://....sibforms.com/serve/...), one form and contact list per language.
@@ -54,6 +50,17 @@ plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
 defaults:
+  # Social preview card for every page. jekyll-seo-tag reads page.image only, so
+  # this must be a front matter default. _includes/head.html swaps in the card
+  # of the page's section and language; a page can set its own image instead.
+  - scope:
+      path: ""
+    values:
+      image:
+        path: "/assets/img/social-preview.png"
+        width: 1200
+        height: 630
+        alt: "AI for Official Statistics"
   - scope:
       path: ""
       type: "posts"

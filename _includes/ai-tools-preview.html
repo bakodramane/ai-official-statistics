@@ -1,0 +1,35 @@
+{%- comment -%}
+  Homepage preview of the AI tools tracker: totals and latest entries, read
+  from _data/ai_tools.json so it stays in step with the tracker page.
+{%- endcomment -%}
+{%- assign language = page.lang | default: "en" -%}
+{%- assign tools = site.data.ai_tools | sort: "added" | reverse -%}
+{%- assign stage_count = tools | map: "stage" | uniq | size -%}
+{%- if language == "fr" -%}
+  {%- assign tracker_url = "/fr/suivi-outils-ia/" | relative_url -%}
+  {%- assign updated = tools.first.added | date: "%d/%m/%Y" -%}
+{%- else -%}
+  {%- assign tracker_url = "/ai-tools-tracker/" | relative_url -%}
+  {%- assign updated = tools.first.added | date: "%-d %B %Y" -%}
+{%- endif -%}
+<section class="section tracker-preview" aria-labelledby="tracker-preview-title">
+  <div class="section__heading section__heading--inline">
+    <h2 id="tracker-preview-title">{% if language == "fr" %}Suivi des outils d’IA{% else %}AI tools tracker{% endif %}</h2>
+    <a class="section-link" href="{{ tracker_url }}">{% if language == "fr" %}Tous les usages{% else %}All documented uses{% endif %} →</a>
+  </div>
+  <div class="tracker-preview__body">
+    <div>
+      <p class="tracker-preview__total"><strong>{{ tools.size }}</strong> {% if language == "fr" %}usages documentés{% else %}documented uses{% endif %}</p>
+      <p class="tracker-preview__note">{% if language == "fr" %}de l’IA par les organismes statistiques, à {{ stage_count }} étapes de la production. Dernier ajout le {{ updated }}.{% else %}of AI by statistical agencies, across {{ stage_count }} stages of production. Last added {{ updated }}.{% endif %}</p>
+    </div>
+    <div>
+      <h3 class="eyebrow">{% if language == "fr" %}Derniers ajouts{% else %}Latest entries{% endif %}</h3>
+      <ul class="tracker-preview__list">
+        {%- for tool in tools limit: 3 %}
+        {%- assign entry = tool[language] %}
+        <li><a href="{{ tracker_url }}#{{ tool.id }}">{{ entry.name | escape }}</a><span>{{ entry.agency | escape }}</span></li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+</section>

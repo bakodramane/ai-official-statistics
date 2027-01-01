@@ -1,16 +1,19 @@
+# An item with children becomes a drop-down menu in the header (one level only).
 en:
   - label: Home
     url: /
-  - label: Weekly Monitor
-    url: /weekly-monitor/
-    posts: true
-  - label: AI tools tracker
-    url: /ai-tools-tracker/
-    rubric: ai-tools-tracker
-  - label: Censuses & Surveys Watch
-    url: /censuses-surveys-watch/
-    rubric: censuses-surveys-watch
-    match: [/agricultural-census-watch/, /censuses-surveys-watch/household-population/]
+  - label: Monitor
+    children:
+      - label: Weekly Monitor
+        url: /weekly-monitor/
+        posts: true
+      - label: AI tools tracker
+        url: /ai-tools-tracker/
+        rubric: ai-tools-tracker
+      - label: Censuses & Surveys Watch
+        url: /censuses-surveys-watch/
+        rubric: censuses-surveys-watch
+        match: [/agricultural-census-watch/, /censuses-surveys-watch/household-population/]
   - label: Perspectives
     url: /perspectives/
     rubric: perspectives
@@ -25,16 +28,18 @@ en:
 fr:
   - label: Accueil
     url: /fr/accueil/
-  - label: Veille
-    url: /fr/veille/
-    posts: true
-  - label: Suivi des outils d’IA
-    url: /fr/suivi-outils-ia/
-    rubric: ai-tools-tracker
-  - label: Veille sur les recensements et enquêtes
-    url: /fr/veille-recensements-enquetes/
-    rubric: censuses-surveys-watch
-    match: [/fr/veille-agricole/, /fr/veille-recensements-enquetes/menages-population/]
+  - label: Veilles
+    children:
+      - label: Veille hebdomadaire
+        url: /fr/veille/
+        posts: true
+      - label: Suivi des outils d’IA
+        url: /fr/suivi-outils-ia/
+        rubric: ai-tools-tracker
+      - label: Veille sur les recensements et enquêtes
+        url: /fr/veille-recensements-enquetes/
+        rubric: censuses-surveys-watch
+        match: [/fr/veille-agricole/, /fr/veille-recensements-enquetes/menages-population/]
   - label: Perspectives
     url: /fr/perspectives/
     rubric: perspectives

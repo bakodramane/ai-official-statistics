@@ -16,6 +16,7 @@
 
     <div class="site-header__top">
       <a class="site-title" href="{{ home_url | relative_url }}">
+        <img class="site-title__mark" src="{{ '/assets/img/logo-mark.svg' | relative_url }}" alt="" width="48" height="48">
         <span class="site-title__main" lang="en">AI for Official Statistics</span>
       </a>
 
@@ -31,17 +32,19 @@
 
     <nav class="site-nav" aria-label="{% if page.lang == 'fr' %}Navigation principale{% else %}Primary navigation{% endif %}">
       {% for item in nav_items %}
-        {% assign current = nil %}
-        {% if page.url == item.url %}
-          {% assign current = "page" %}
-        {% elsif item.match contains page.url %}
-          {% assign current = "true" %}
-        {% elsif item.rubric and page.layout == "post" and page.rubric == item.rubric %}
-          {% assign current = "true" %}
-        {% elsif item.posts and page.layout == "post" and page.rubric == nil %}
-          {% assign current = "true" %}
+        {% if item.children %}
+          {% capture menu_links %}
+            {% for child in item.children %}
+              {% include nav-link.html item=child %}
+            {% endfor %}
+          {% endcapture %}
+          <details class="nav-menu">
+            <summary class="page-link{% if menu_links contains 'aria-current' %} page-link--current{% endif %}">{{ item.label }}</summary>
+            <div class="nav-menu__panel">{{ menu_links }}</div>
+          </details>
+        {% else %}
+          {% include nav-link.html item=item %}
         {% endif %}
-        <a class="page-link" href="{{ item.url | relative_url }}"{% if current %} aria-current="{{ current }}"{% endif %}>{{ item.label }}</a>
       {% endfor %}
     </nav>
   </div>
