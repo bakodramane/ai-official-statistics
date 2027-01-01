@@ -19,6 +19,9 @@ social:
 # Relative path: jekyll-seo-tag turns it into an absolute URL on the configured
 # origin, so it follows url/baseurl. Brand images: scripts/build_brand_assets.js.
 logo: "/assets/img/logo.png"
+# Added to social preview card URLs as ?v=. LinkedIn and others cache a card by
+# its URL, so raise this whenever the card images change.
+social_card_version: 2
 # Email sign-up form (_includes/email-signup.html) on the homepages and articles.
 # Values are the form "action" addresses from Brevo's simple HTML embed code
 # (https://....sibforms.com/serve/...), one form and contact list per language.

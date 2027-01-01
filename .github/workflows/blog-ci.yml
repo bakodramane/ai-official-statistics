@@ -87,7 +87,7 @@ jobs:
         run: |
           missing="$(grep -rL 'property="og:image"' _site --include=index.html || true)"
           test -z "$missing" || { echo "No og:image: $missing"; exit 1; }
-          grep -rhoE 'og:image" content="[^"]+' _site --include=*.html | grep -oE '/assets/img/.*' | sort -u |
+          grep -rhoE 'og:image" content="[^"]+' _site --include=*.html | grep -oE '/assets/img/[^?]+' | sort -u |
             while read -r card; do test -f "_site$card" || { echo "Missing $card"; exit 1; }; done
 
   tests:
