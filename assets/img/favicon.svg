@@ -1,6 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="5" fill="#fff"/>
-  <path fill="#0d2847" d="M2 30v-5h4v5zM8 30V19h4v11zM14 30V12h4v18zM20 30V19h4v11zM26 30v-5h4v5z"/>
-  <path fill="none" stroke="#149284" stroke-width="2" stroke-linejoin="round" d="M4 27.500 10 23l6-7 6 7 6 4.500"/>
-  <path fill="#c76b4d" d="M16 1c.700 3.300 1.700 4.300 5 5-3.300.700-4.300 1.700-5 5-.700-3.300-1.700-4.300-5-5 3.300-.700 4.300-1.700 5-5z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="189 83 1640 1640">
+  <rect x="189" y="83" width="1640" height="1640" rx="240" fill="#fff"/>
+  <g fill="none" stroke="#0d9488" stroke-width="77" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M940 785 1235 529 1275 328"/>
+    <path d="M1066 630 994 551V425"/>
+    <path d="M940 954 1138 783H1304L1507 618"/>
+  </g>
+  <g fill="#0d9488">
+    <circle cx="995" cy="425" r="74"/>
+    <circle cx="1275" cy="328" r="74"/>
+    <circle cx="1507" cy="618" r="74"/>
+    <path d="m1526 164 31 113 114 32-114 32-31 113-32-113-113-32 113-32z"/>
+  </g>
+  <g fill="#0f2a4a">
+    <rect x="348" y="1217" width="173" height="425" rx="25"/>
+    <rect x="580" y="927" width="173" height="715" rx="25"/>
+    <rect x="812" y="637" width="173" height="1005" rx="25"/>
+  </g>
 </svg>

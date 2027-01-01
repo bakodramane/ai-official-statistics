@@ -9,7 +9,7 @@ translation_fr: /fr/abonnement/confirme/
 sitemap: false
 noindex: true
 ---
-<p class="page-lede">Merci. Vous recevrez désormais les nouveaux articles en français par courriel.</p>
+<p class="page-lede">Merci. Vous recevrez désormais la synthèse hebdomadaire des nouveaux articles en français.</p>
 
 Vous pouvez vous désabonner à tout moment grâce au lien présent dans chaque courriel.
 

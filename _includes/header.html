@@ -16,8 +16,8 @@
 
     <div class="site-header__top">
       <a class="site-title" href="{{ home_url | relative_url }}">
-        <img class="site-title__mark" src="{{ '/assets/img/logo-mark.svg' | relative_url }}" alt="" width="48" height="48">
-        <span class="site-title__main" lang="en">AI for Official Statistics</span>
+        <img class="site-title__mark" src="{{ '/assets/img/favicon.svg' | relative_url }}" alt="" width="48" height="48">
+        <span class="site-title__main">{% if page.lang == "fr" %}IA pour la statistique officielle{% else %}AI for Official Statistics{% endif %}</span>
       </a>
 
       <div class="site-header__utils">
