@@ -5,7 +5,7 @@
 {%- assign card_default = "/assets/img/social-preview.png" -%}
 {%- assign card_section = page.rubric -%}
 {%- if page.layout == "post" and page.rubric == nil -%}{%- assign card_section = "weekly-monitor" -%}{%- endif -%}
-{%- capture card -%}/assets/img/social-preview{% if card_section %}-{{ card_section }}{% endif %}{% if page.lang == "fr" %}-fr{% endif %}.png{%- endcapture -%}
+{%- capture card -%}/assets/img/social-preview{% if card_section %}-{{ card_section }}{% endif %}{% if page.lang == "fr" %}-fr{% endif %}.png{% if site.social_card_version %}?v={{ site.social_card_version }}{% endif %}{%- endcapture -%}
 <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
